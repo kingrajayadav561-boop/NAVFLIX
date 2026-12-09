@@ -1,3 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09070e">
+<title>NAVFLIX</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#ff2548;--bg:#09070e;--muted:#aaa}
+body{
+ background:var(--bg);color:#fff;font-family:Arial, sans-serif;
+ min-height:100vh;overflow-x:hidden;padding-bottom:105px
+}
+body:before{
+ content:"";position:fixed;width:340px;height:340px;left:-130px;top:100px;
+ background:#a00038;filter:blur(110px);opacity:.35;border-radius:50%;
+ animation:float1 12s infinite alternate;pointer-events:none;z-index:-1
+}
+body:after{
+ content:"";position:fixed;width:350px;height:350px;right:-150px;top:360px;
+ background:#4920a0;filter:blur(115px);opacity:.35;border-radius:50%;
+ animation:float2 14s infinite alternate;pointer-events:none;z-index:-1
+}
+@keyframes float1{to{transform:translate(130px,180px) scale(1.3)}}
+@keyframes float2{to{transform:translate(-120px,-140px) scale(1.25)}}
+
+.blob{
+ position:fixed;width:170px;height:170px;border-radius:50%;
+ background:linear-gradient(135deg,#ff174b,#6e27bc);
+ filter:blur(75px);opacity:.16;z-index:-1;pointer-events:none;
+ animation:blobmove 16s infinite alternate
+}
+.blob.one{top:65%;left:25%}
+.blob.two{top:15%;right:15%;animation-delay:-5s}
+@keyframes blobmove{
+ to{transform:translate(100px,-90px) scale(1.5);border-radius:40% 60% 70% 30%}
+}
+
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:20px 18px 13px;position:relative;z-index:2
+}
+.logo{font-size:27px;font-weight:950;letter-spacing:1px}
+.logo span{color:var(--red)}
+.logo small{font-size:10px;color:#aaa;letter-spacing:3px;display:block;margin-top:2px}
+.live{font-size:10px;color:#ff536d;letter-spacing:2px}
+.live:before{content:"●";margin-right:6px}
+
+.search-wrap{padding:5px 16px 18px}
+.search-box{
+ width:100%;height:48px;border-radius:16px;
+ background:#ffffff0c;border:1px solid #ffffff20;
+ display:flex;align-items:center;padding:0 15px;gap:10px;
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+}
+.search-box span{font-size:18px;color:#aaa}
+.search-box input{
+ flex:1;background:transparent;border:0;outline:0;color:#fff;
+ font-size:14px;min-width:0
+}
+.search-box input::placeholder{color:#888}
+
+.hero{
+ margin:0 16px 23px;height:205px;border-radius:23px;
+ position:relative;overflow:hidden;background:
+ linear-gradient(120deg,#3b1025,#251039,#10101b);
+ background-size:cover;background-position:center;
+ border:1px solid #ffffff20;
+ box-shadow:0 15px 45px #0008;
+ display:flex;align-items:flex-end;padding:20px
+}
+.hero:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#08070df5 0%,#08070d40 75%,#08070d20)
+}
+.hero-content{position:relative;z-index:1;max-width:90%}
+.hero-tag{
+ color:#ff536d;font-size:10px;font-weight:bold;letter-spacing:3px;
+ margin-bottom:8px
+}
+.hero h1{font-size:25px;font-weight:900;margin-bottom:7px}
+.hero p{font-size:12px;color:#d0cbd4}
+
+.section-head{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:0 18px;margin:10px 0 15px
+}
+.section-head h2{font-size:20px;font-weight:800}
+.section-head span{font-size:11px;color:#999}
+
+.grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:19px 11px;padding:0 13px
+}
+.item{min-width:0;cursor:pointer;animation:appear .35s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.poster{
+ width:100%;aspect-ratio:2/3;border-radius:13px;overflow:hidden;
+ background:linear-gradient(145deg,#291323,#171225);
+ border:1px solid #ffffff18;position:relative;
+ box-shadow:0 7px 20px #0008;transition:.25s
+}
+.item:active .poster{transform:scale(.95)}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.item h3{
+ font-size:12px;line-height:1.35;margin:8px 2px 4px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.item p{font-size:10px;color:#999;margin:0 2px}
+
+.state{
+ grid-column:1/-1;text-align:center;color:#aaa;padding:45px 15px;
+ font-size:13px;line-height:1.7
+}
+.spinner{
+ width:27px;height:27px;border:3px solid #ffffff22;
+ border-top-color:var(--red);border-radius:50%;
+ animation:spin .8s linear infinite;margin:0 auto 12px
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.retry{
+ display:inline-block;margin-top:12px;padding:9px 18px;
+ border-radius:20px;border:1px solid #ff3154;color:#fff;
+ background:#ff254822
+}
+
+.bottom-nav{
+ position:fixed;bottom:17px;left:14px;right:14px;z-index:10;
+ display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;
+ padding:11px 12px;border:1px solid #ffffff20;border-radius:24px;
+ background:#17131de0;backdrop-filter:blur(24px);
+ -webkit-backdrop-filter:blur(24px);
+ box-shadow:0 12px 35px #000b;
+ scroll-behavior:smooth;overscroll-behavior-x:contain
+}
+.bottom-nav::-webkit-scrollbar{display:none}
+.nav-btn{
+ flex:0 0 auto;min-width:95px;padding:12px 16px;
+ border:1px solid transparent;border-radius:17px;
+ color:#aaa;background:transparent;font-size:12px;font-weight:700;
+ transition:.25s
+}
+.nav-btn.active{
+ color:white;background:linear-gradient(120deg,#ff2548,#9b245f);
+ box-shadow:0 5px 20px #ff254855;
+ border-color:#ff7890
+}
+
+.modal{
+ display:none;position:fixed;inset:0;z-index:20;
+ background:#000c;backdrop-filter:blur(12px);
+ align-items:center;justify-content:center;padding:18px
+}
+.modal.show{display:flex}
+.modal-card{
+ width:100%;max-width:440px;max-height:85vh;overflow-y:auto;
+ background:#17131e;border:1px solid #ffffff24;
+ border-radius:23px;padding:18px;position:relative;
+ animation:pop .25s ease
+}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.close{
+ position:absolute;right:13px;top:13px;z-index:2;
+ width:35px;height:35px;border-radius:50%;border:1px solid #ffffff30;
+ color:#fff;background:#0009;font-size:20px
+}
+.modal-card img{
+ width:115px;height:160px;object-fit:cover;border-radius:12px;
+ float:left;margin:0 15px 12px 0
+}
+.modal-card h2{font-size:21px;margin:10px 0}
+.modal-type{font-size:12px;color:#ff647d;margin-bottom:12px}
+.modal-info{font-size:13px;line-height:1.65;color:#d0cbd4;clear:both;padding-top:12px}
+.modal-rating{color:#ffca65;margin-top:12px;font-size:12px}
+.footer{text-align:center;color:#666;font-size:10px;padding:30px 10px 10px}
+</style>
+</head>
+
+<body>
+<div class="blob one"></div>
+<div class="blob two"></div>
+
+<header>
+ <div class="logo">NAV<span>FLIX</span><small>STREAM YOUR WORLD</small></div>
+ <div class="live">DISCOVER</div>
+</header>
+
+<div class="search-wrap">
+ <div class="search-box">
+  <span>⌕</span>
+  <input id="search" type="search" placeholder="Search movies, series, anime...">
+ </div>
+</div>
+
+<section class="hero" id="hero">
+ <div class="hero-content">
+  <div class="hero-tag">FEATURED FOR YOU</div>
+  <h1 id="hero-title">NAVFLIX</h1>
+  <p id="hero-subtitle">Discover something amazing to watch.</p>
+ </div>
+</section>
+
+<div class="section-head">
+ <h2 id="section-title">Movies</h2>
+ <span id="result-count">Loading...</span>
+</div>
+
+<main class="grid" id="grid">
+ <div class="state"><div class="spinner"></div>Loading titles...</div>
+</main>
+
+<div class="footer">NAVFLIX · Discover your next favourite</div>
+
+<nav class="bottom-nav" id="bottomNav">
+ <button class="nav-btn active" data-category="movies">🎬 Movies</button>
+ <button class="nav-btn" data-category="series">📺 Series</button>
+ <button class="nav-btn" data-category="anime">🍥 Anime</button>
+</nav>
+
+<div class="modal" id="modal">
+ <div class="modal-card">
+  <button class="close" id="close">×</button>
+  <div id="modal-content"></div>
+ </div>
+</div>
+
 <script>
 const BASE="https://v3-cinemeta.strem.io";
 const API={
@@ -15,15 +244,15 @@ const hero=document.getElementById("hero");
 let active="movies";
 let data={movies:[],series:[],anime:[]};
 let loaded={movies:false,series:false,anime:false};
-let busy={};
+let busy={movies:false,series:false,anime:false};
 let timer=null;
 let navProgrammatic=false;
 let currentItems=[];
 let searchRequest=0;
 
-function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
@@ -61,21 +290,12 @@ async function getAnime(query=""){
      isAdult: false
      search: $search
     ) {
-     title {
-      romaji
-      english
-      native
-     }
-     coverImage {
-      large
-      extraLarge
-     }
+     title { romaji english native }
+     coverImage { large extraLarge }
      bannerImage
      description(asHtml: false)
      seasonYear
-     startDate {
-      year
-     }
+     startDate { year }
      averageScore
     }
    }
@@ -127,15 +347,31 @@ async function getItems(category,query=""){
  }
 
  const json=await response.json();
-
  return (json.metas||[]).map(x=>normalize(x,category));
+}
+
+function showLoading(){
+ grid.innerHTML=
+  '<div class="state"><div class="spinner"></div>Loading artwork...</div>';
+}
+
+function showError(message){
+ grid.innerHTML=`
+  <div class="state">
+   ${safe(message)}
+   <br>
+   <button class="retry" id="retryButton">Try Again</button>
+  </div>`;
+ document.getElementById("retryButton").addEventListener("click",()=>{
+  loaded[active]=false;
+  load(active);
+ });
 }
 
 async function load(category){
  if(loaded[category]||busy[category])return;
 
  busy[category]=true;
-
  if(active===category)showLoading();
 
  try{
@@ -144,12 +380,11 @@ async function load(category){
 
   if(active===category)render();
 
- }catch(e){
-  console.error(category+" loading error:",e);
+ }catch(error){
+  console.error(category+" loading error:",error);
 
   if(active===category){
-   grid.innerHTML=
-    '<div class="state">Content load nahi hua. Internet check karke Retry karein.</div>';
+   showError("Content load nahi hua. Internet check karke dobara try karein.");
   }
 
  }finally{
@@ -157,16 +392,11 @@ async function load(category){
  }
 }
 
-function showLoading(){
- grid.innerHTML=
-  '<div class="state"><div class="spinner"></div>Loading artwork...</div>';
-}
-
 function render(){
  const q=search.value.trim().toLowerCase();
 
- currentItems=(data[active]||[]).filter(x=>
-  x.title.toLowerCase().includes(q)
+ currentItems=(data[active]||[]).filter(item=>
+  item.title.toLowerCase().includes(q)
  );
 
  document.getElementById("result-count").textContent=
@@ -174,6 +404,7 @@ function render(){
 
  if(!currentItems.length){
   grid.innerHTML='<div class="state">No titles found.</div>';
+  updateHero(null);
   return;
  }
 
@@ -181,47 +412,55 @@ function render(){
 }
 
 function drawItems(items){
- grid.innerHTML=items.map((x,i)=>`
-  <article class="item" data-index="${i}">
+ grid.innerHTML=items.map((item,index)=>`
+  <article class="item" data-index="${index}">
    <div class="poster">
-    <img src="${safe(x.poster)}" alt="${safe(x.title)}" loading="lazy">
+    ${item.poster?
+     `<img src="${safe(item.poster)}" alt="${safe(item.title)}" loading="lazy">`:
+     '<div style="height:100%;display:grid;place-items:center;color:#aaa;font-size:12px">No artwork</div>'
+    }
    </div>
-   <h3>${safe(x.title)}</h3>
-   <p>${safe(String(x.year||x.type))}</p>
+   <h3>${safe(item.title)}</h3>
+   <p>${safe(String(item.year||item.type))}</p>
   </article>
  `).join("");
 
- grid.querySelectorAll(".item").forEach((el,i)=>{
-  const img=el.querySelector("img");
+ grid.querySelectorAll(".item").forEach((element,index)=>{
+  const img=element.querySelector("img");
 
-  img.addEventListener("error",()=>{
-   el.querySelector(".poster").innerHTML=
-    '<div style="height:100%;display:grid;place-items:center;text-align:center;padding:10px;color:#aaa;font-size:12px">Artwork unavailable</div>';
-  },{once:true});
+  if(img){
+   img.addEventListener("error",()=>{
+    element.querySelector(".poster").innerHTML=
+     '<div style="height:100%;display:grid;place-items:center;text-align:center;padding:10px;color:#aaa;font-size:12px">Artwork unavailable</div>';
+   },{once:true});
+  }
 
-  el.addEventListener("click",()=>details(items[i]));
+  element.addEventListener("click",()=>details(items[index]));
  });
 
  updateHero(items[0]);
 }
 
 function updateHero(item){
- const hTitle=document.getElementById("hero-title");
- const sub=document.getElementById("hero-subtitle");
+ const title=document.getElementById("hero-title");
+ const subtitle=document.getElementById("hero-subtitle");
 
  if(!item){
-  hero.style.backgroundImage="";
-  hTitle.textContent="NAVFLIX";
-  sub.textContent="Discover something amazing to watch.";
+  hero.style.backgroundImage=
+   "linear-gradient(120deg,#42101e,#24102f)";
+  title.textContent="NAVFLIX";
+  subtitle.textContent="Discover something amazing to watch.";
   return;
  }
 
- hTitle.textContent=item.title;
- sub.textContent=item.type+(item.year?" · "+item.year:"");
+ title.textContent=item.title;
+ subtitle.textContent=item.type+(item.year?" · "+item.year:"");
 
- if(item.background){
+ const image=item.background||item.poster;
+
+ if(image){
   hero.style.backgroundImage=
-   `linear-gradient(0deg,#08070df0,#08070d55),url("${item.background.replace(/["\\]/g,"")}"),linear-gradient(120deg,#42101e,#24102f)`;
+   `linear-gradient(0deg,#08070df5,#08070d55),url("${image.replace(/["\\]/g,"")}"),linear-gradient(120deg,#42101e,#24102f)`;
  }else{
   hero.style.backgroundImage=
    "linear-gradient(120deg,#42101e,#24102f)";
@@ -229,15 +468,15 @@ function updateHero(item){
 }
 
 function centerButton(){
- const b=nav.querySelector(`[data-category="${active}"]`);
- if(!b)return;
+ const button=nav.querySelector(`[data-category="${active}"]`);
+ if(!button)return;
 
- const left=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2;
+ const left=button.offsetLeft-(nav.clientWidth-button.offsetWidth)/2;
 
  navProgrammatic=true;
  nav.scrollTo({left:Math.max(0,left),behavior:"smooth"});
 
- setTimeout(()=>navProgrammatic=false,500);
+ setTimeout(()=>{navProgrammatic=false},500);
 }
 
 function selectCategory(category){
@@ -247,14 +486,13 @@ function selectCategory(category){
   category==="movies"?"Movies":
   category==="series"?"Series":"Anime";
 
- nav.querySelectorAll(".nav-btn").forEach(b=>
-  b.classList.toggle("active",b.dataset.category===category)
- );
+ nav.querySelectorAll(".nav-btn").forEach(button=>{
+  button.classList.toggle("active",button.dataset.category===category);
+ });
 
  centerButton();
  search.value="";
  searchRequest++;
-
  currentItems=[];
  showLoading();
  load(category);
@@ -262,29 +500,39 @@ function selectCategory(category){
 
 function details(item){
  document.getElementById("modal-content").innerHTML=`
-  ${item.poster?`<img src="${safe(item.poster)}" alt="">`:""}
+  ${item.poster?`<img src="${safe(item.poster)}" alt="${safe(item.title)}">`:""}
   <h2>${safe(item.title)}</h2>
-  <p>${safe(item.type)} ${item.year?"· "+safe(item.year):""}</p>
+  <div class="modal-type">
+   ${safe(item.type)} ${item.year?" · "+safe(item.year):""}
+  </div>
   <div class="modal-info">
    <p>${safe(item.description)}</p>
-   ${item.rating?`<p style="margin-top:9px">Rating: ${safe(item.rating)}</p>`:""}
+   ${item.rating?`<p class="modal-rating">★ Rating: ${safe(item.rating)}</p>`:""}
   </div>`;
 
  modal.classList.add("show");
 }
 
-document.getElementById("close").onclick=()=>
+document.getElementById("close").addEventListener("click",()=>{
  modal.classList.remove("show");
-
-modal.addEventListener("click",e=>{
- if(e.target===modal)modal.classList.remove("show");
 });
 
-nav.querySelectorAll(".nav-btn").forEach(b=>{
- b.addEventListener("click",()=>selectCategory(b.dataset.category));
+modal.addEventListener("click",event=>{
+ if(event.target===modal){
+  modal.classList.remove("show");
+ }
 });
 
-// Swipe navigation
+// Category tap
+nav.querySelectorAll(".nav-btn").forEach(button=>{
+ button.addEventListener("click",()=>{
+  if(button.dataset.category!==active){
+   selectCategory(button.dataset.category);
+  }
+ });
+});
+
+// Swipe navigation: nearest category becomes active
 nav.addEventListener("scroll",()=>{
  if(navProgrammatic)return;
 
@@ -295,13 +543,13 @@ nav.addEventListener("scroll",()=>{
   let nearest=null;
   let best=Infinity;
 
-  nav.querySelectorAll(".nav-btn").forEach(b=>{
-   const r=b.getBoundingClientRect();
-   const d=Math.abs(center-(r.left+r.width/2));
+  nav.querySelectorAll(".nav-btn").forEach(button=>{
+   const rect=button.getBoundingClientRect();
+   const distance=Math.abs(center-(rect.left+rect.width/2));
 
-   if(d<best){
-    best=d;
-    nearest=b;
+   if(distance<best){
+    best=distance;
+    nearest=button;
    }
   });
 
@@ -313,10 +561,10 @@ nav.addEventListener("scroll",()=>{
 
 // Search
 search.addEventListener("input",async()=>{
- const q=search.value.trim();
+ const query=search.value.trim();
  const requestId=++searchRequest;
 
- if(!q){
+ if(!query){
   render();
   return;
  }
@@ -325,7 +573,7 @@ search.addEventListener("input",async()=>{
   '<div class="state"><div class="spinner"></div>Searching...</div>';
 
  try{
-  const results=await getItems(active,q);
+  const results=await getItems(active,query);
 
   if(requestId!==searchRequest)return;
 
@@ -342,15 +590,16 @@ search.addEventListener("input",async()=>{
 
   drawItems(results);
 
- }catch(e){
-  console.error("Search error:",e);
+ }catch(error){
+  console.error("Search error:",error);
 
   if(requestId===searchRequest){
    grid.innerHTML=
     '<div class="state">Search abhi available nahi hai. Dobara try karein.</div>';
   }
- });
 });
 
 selectCategory("movies");
 </script>
+</body>
+</html>

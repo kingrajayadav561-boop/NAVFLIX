@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,18 +9,16 @@
 
 <style>
 :root{
-  --bg:#080808;
-  --panel:rgba(255,255,255,.07);
-  --border:rgba(255,255,255,.12);
   --red:#ed1735;
-  --muted:#999;
+  --bg:#080808;
+  --glass:rgba(255,255,255,.075);
+  --border:rgba(255,255,255,.14);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{
   background:var(--bg);
-  color:#fff;
-  font-family:Arial,Helvetica,sans-serif;
+  color:white;
+  font-family:Arial, sans-serif;
   min-height:100vh;
   overflow-x:hidden;
 }
@@ -27,19 +26,19 @@ body:before{
   content:"";
   position:fixed;
   inset:-30%;
-  z-index:-2;
+  z-index:-1;
   background:
-    radial-gradient(ellipse at 15% 15%,rgba(237,23,53,.19),transparent 35%),
-    radial-gradient(ellipse at 85% 45%,rgba(95,25,120,.16),transparent 35%),
-    radial-gradient(ellipse at 50% 100%,rgba(180,20,45,.12),transparent 35%);
-  animation:aurora 14s ease-in-out infinite alternate;
+    radial-gradient(circle at 15% 20%,#50101d66,transparent 35%),
+    radial-gradient(circle at 85% 50%,#35104b55,transparent 35%),
+    radial-gradient(circle at 50% 100%,#9b102033,transparent 40%);
+  animation:glow 12s ease-in-out infinite alternate;
 }
-@keyframes aurora{
-  from{transform:translate(-2%,-1%) scale(1)}
-  to{transform:translate(2%,2%) scale(1.12)}
+@keyframes glow{
+  to{transform:translate(3%,2%) scale(1.12)}
 }
 button,input{font:inherit}
-button{cursor:pointer;color:inherit}
+button{cursor:pointer;color:white}
+
 header{
   position:sticky;
   top:0;
@@ -48,9 +47,9 @@ header{
   align-items:center;
   justify-content:space-between;
   padding:15px 5%;
-  background:rgba(8,8,8,.72);
+  background:#080808c9;
   backdrop-filter:blur(22px);
-  border-bottom:1px solid rgba(255,255,255,.07);
+  border-bottom:1px solid #ffffff12;
 }
 .logo{
   font-size:25px;
@@ -58,47 +57,47 @@ header{
   letter-spacing:2px;
 }
 .logo span{color:var(--red)}
-.header-right{display:flex;align-items:center;gap:12px}
 .search-box{
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:9px;
+  width:min(240px,48vw);
   padding:10px 14px;
-  width:min(250px,45vw);
   border:1px solid var(--border);
-  background:var(--panel);
   border-radius:30px;
+  background:var(--glass);
 }
 .search-box input{
   width:100%;
-  color:white;
+  outline:none;
   border:0;
-  outline:0;
+  color:white;
   background:transparent;
 }
 .search-box input::placeholder{color:#aaa}
+
 .hero{
-  min-height:390px;
-  margin:22px 4% 30px;
-  padding:45px 6%;
+  min-height:370px;
+  margin:22px 4% 25px;
+  padding:42px 6%;
   border:1px solid var(--border);
   border-radius:28px;
-  overflow:hidden;
-  position:relative;
   display:flex;
   align-items:center;
+  position:relative;
+  overflow:hidden;
   background:
-    linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.55),rgba(0,0,0,.12)),
+    linear-gradient(90deg,#000e,#0009,#0002),
     radial-gradient(circle at 80% 40%,#70202e,#171018 50%,#090909);
   box-shadow:0 20px 70px #0008;
 }
 .hero:after{
   content:"";
   position:absolute;
-  width:300px;height:300px;
+  width:280px;height:280px;
   right:8%;top:10%;
   border-radius:50%;
-  background:rgba(237,23,53,.18);
+  background:#ed173533;
   filter:blur(65px);
 }
 .hero-content{position:relative;z-index:2;max-width:570px}
@@ -117,27 +116,44 @@ header{
 .hero p{
   color:#ccc;
   line-height:1.7;
-  max-width:470px;
+  max-width:450px;
   font-size:14px;
 }
-.hero-actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+.hero-actions{display:flex;gap:12px;margin-top:25px}
 .primary-btn,.secondary-btn{
-  border:0;border-radius:30px;padding:12px 22px;font-weight:bold;
+  border:0;border-radius:30px;
+  padding:12px 21px;font-weight:bold;
 }
-.primary-btn{background:var(--red);color:white}
+.primary-btn{background:var(--red)}
 .secondary-btn{
-  background:rgba(255,255,255,.12);
+  background:#ffffff18;
   border:1px solid var(--border);
 }
-main{padding-bottom:110px}
+
+.section-arrows{
+  display:flex;
+  justify-content:space-between;
+  padding:0 5%;
+  margin:0 0 16px;
+}
+.section-arrows button{
+  width:43px;height:43px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  background:var(--glass);
+  font-size:27px;
+}
+.section-arrows button:active{background:var(--red)}
+
 .section-head{
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  margin:25px 5% 17px;
+  align-items:center;
+  margin:20px 5% 17px;
 }
 .section-head h2{font-size:21px}
-.section-head small{color:var(--muted)}
+.section-head small{color:#999}
+
 .genre-bar{
   display:flex;
   gap:9px;
@@ -151,15 +167,16 @@ main{padding-bottom:110px}
   padding:9px 17px;
   border:1px solid var(--border);
   border-radius:30px;
-  background:var(--panel);
+  background:var(--glass);
   color:#ccc;
   font-size:12px;
 }
 .genre.active{
   background:var(--red);
   border-color:var(--red);
-  color:#fff;
+  color:white;
 }
+
 .poster-row{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
@@ -169,17 +186,16 @@ main{padding-bottom:110px}
 .movie-card{
   min-width:0;
   cursor:pointer;
-  transition:transform .25s ease;
+  transition:transform .25s;
 }
-.movie-card:hover{transform:translateY(-7px)}
+.movie-card:hover{transform:translateY(-6px)}
 .poster{
   width:100%;
   aspect-ratio:2/3;
   object-fit:cover;
   border-radius:15px;
   background:#191919;
-  border:1px solid rgba(255,255,255,.1);
-  box-shadow:0 8px 24px #0008;
+  border:1px solid #ffffff18;
 }
 .movie-title{
   font-size:13px;
@@ -189,50 +205,59 @@ main{padding-bottom:110px}
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.movie-meta{font-size:11px;color:var(--muted);margin-top:5px}
+.movie-meta{font-size:11px;color:#999;margin-top:5px}
 .status{
-  text-align:center;
-  color:#aaa;
-  padding:35px 15px;
   grid-column:1/-1;
+  text-align:center;
+  padding:35px 15px;
+  color:#aaa;
 }
+.retry{
+  margin-top:12px;
+  padding:9px 18px;
+  background:var(--red);
+  border:0;
+  border-radius:20px;
+}
+
 .bottom-nav{
   position:fixed;
   z-index:100;
-  bottom:17px;
+  bottom:15px;
   left:50%;
   transform:translateX(-50%);
   display:flex;
-  gap:5px;
-  padding:9px;
-  border:1px solid rgba(255,255,255,.16);
+  gap:4px;
+  padding:8px;
+  border:1px solid #ffffff25;
   border-radius:28px;
-  background:rgba(20,20,23,.76);
+  background:#171719d9;
   backdrop-filter:blur(25px);
   box-shadow:0 12px 40px #000b;
-  max-width:94vw;
+  max-width:97vw;
+  overflow-x:auto;
 }
 .nav-btn{
   border:0;
   background:transparent;
   color:#aaa;
-  border-radius:20px;
-  padding:11px 17px;
-  font-size:12px;
+  border-radius:22px;
+  padding:11px 13px;
+  font-size:11px;
   white-space:nowrap;
-  transition:.25s;
 }
 .nav-btn.active{
-  color:#fff;
+  color:white;
   background:linear-gradient(135deg,#ed1735,#a90d2b);
   box-shadow:0 4px 18px #ed173555;
 }
+
 .modal{
   display:none;
   position:fixed;
   inset:0;
   z-index:200;
-  background:rgba(0,0,0,.83);
+  background:#000d;
   backdrop-filter:blur(15px);
   align-items:center;
   justify-content:center;
@@ -240,7 +265,7 @@ main{padding-bottom:110px}
 }
 .modal.show{display:flex}
 .modal-card{
-  width:min(700px,100%);
+  width:min(650px,100%);
   max-height:90vh;
   overflow:auto;
   background:#151515;
@@ -251,7 +276,7 @@ main{padding-bottom:110px}
 }
 .modal-content{
   display:grid;
-  grid-template-columns: minmax(110px,190px) 1fr;
+  grid-template-columns:minmax(110px,190px) 1fr;
   gap:20px;
 }
 .modal-content img{
@@ -259,25 +284,43 @@ main{padding-bottom:110px}
   border-radius:13px;
 }
 .modal-content h2{margin:8px 0 12px}
-.modal-content p{color:#bbb;line-height:1.6;font-size:13px}
+.modal-content p{
+  color:#bbb;
+  line-height:1.6;
+  font-size:13px;
+}
 .close{
-  position:absolute;right:15px;top:12px;
-  border:0;background:#333;border-radius:50%;
-  width:34px;height:34px;font-size:20px;
+  position:absolute;
+  right:15px;top:12px;
+  border:0;background:#333;
+  border-radius:50%;
+  width:34px;height:34px;
+  font-size:20px;
 }
 .modal-info{padding-right:25px}
-footer{
-  color:#777;text-align:center;
-  font-size:11px;padding:25px 15px 125px;
+
+.locked-box{
+  text-align:center;
+  padding:35px 15px;
 }
-.hidden{display:none!important}
+.locked-box h2{margin-bottom:12px}
+.locked-box p{color:#aaa;line-height:1.6}
+.lock-icon{font-size:45px;margin-bottom:15px}
+
+footer{
+  color:#777;
+  text-align:center;
+  font-size:11px;
+  padding:25px 15px 120px;
+}
+
 @media(max-width:600px){
   header{padding:13px 4%}
   .logo{font-size:21px}
-  .hero{min-height:330px;padding:30px 7%;margin:15px 3% 25px}
+  .hero{min-height:320px;padding:30px 7%;margin:15px 3% 22px}
   .poster-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
   .section-head h2{font-size:18px}
-  .nav-btn{padding:10px 13px;font-size:11px}
+  .nav-btn{padding:10px 11px;font-size:10px}
   .modal-content{grid-template-columns:105px 1fr;gap:13px}
 }
 </style>
@@ -287,11 +330,9 @@ footer{
 
 <header>
   <div class="logo">NAV<span>FLIX</span></div>
-  <div class="header-right">
-    <div class="search-box">
-      <span>⌕</span>
-      <input id="searchInput" type="search" placeholder="Search titles...">
-    </div>
+  <div class="search-box">
+    <span>⌕</span>
+    <input id="searchInput" type="search" placeholder="Search movies, anime...">
   </div>
 </header>
 
@@ -299,13 +340,18 @@ footer{
   <div class="hero-content">
     <div class="eyebrow">WELCOME TO NAVFLIX</div>
     <h1>YOUR NEXT<br>FAVOURITE.</h1>
-    <p>Explore movies, series and anime in one place. Discover something new every day.</p>
+    <p>Explore movies, series and anime. Discover something new every day.</p>
     <div class="hero-actions">
       <button class="primary-btn" onclick="goToSection('movies')">Explore Movies</button>
       <button class="secondary-btn" onclick="goToSection('anime')">Explore Anime</button>
     </div>
   </div>
 </section>
+
+<div class="section-arrows">
+  <button onclick="moveSection(-1)" aria-label="Previous category">‹</button>
+  <button onclick="moveSection(1)" aria-label="Next category">›</button>
+</div>
 
 <main>
   <div class="section-head">
@@ -329,6 +375,8 @@ footer{
   <button class="nav-btn active" data-section="movies" onclick="goToSection('movies')">⌂ Movies</button>
   <button class="nav-btn" data-section="series" onclick="goToSection('series')">▣ Series</button>
   <button class="nav-btn" data-section="anime" onclick="goToSection('anime')">✦ Anime</button>
+  <button class="nav-btn" onclick="openSearch()">⌕ Search</button>
+  <button class="nav-btn" onclick="openLocked()">🔞 18+</button>
 </nav>
 
 <div class="modal" id="detailModal" onclick="closeModalOutside(event)">
@@ -340,46 +388,69 @@ footer{
         <h2 id="detailTitle">Title</h2>
         <p id="detailMeta"></p>
         <br>
-        <p id="detailOverview">Details loading...</p>
+        <p id="detailOverview">Details</p>
       </div>
     </div>
   </div>
 </div>
 
+<div class="modal" id="lockedModal" onclick="closeLockedOutside(event)">
+  <div class="modal-card">
+    <button class="close" onclick="closeLocked()">×</button>
+    <div class="locked-box">
+      <div class="lock-icon">🔒</div>
+      <h2>18+ Section Locked</h2>
+      <p>This section is not available. NAVFLIX is currently showing general-audience content.</p>
+    </div>
+  </div>
+</div>
+
 <script>
-const STREAMX = "https://api.streamx.qzz.io";
-const JIKAN = "https://api.jikan.moe/v4";
+const JIKAN="https://api.jikan.moe/v4";
+const STREAMX="https://api.streamx.qzz.io";
 
-let currentSection = "movies";
-let currentGenre = "All";
-let allItems = [];
-let searchMode = false;
-let searchTimer = null;
+let currentSection="movies";
+let currentGenre="All";
+let allItems=[];
+let searchTimer=null;
+let requestNumber=0;
 
-const grid = document.getElementById("posterGrid");
-const titleEl = document.getElementById("sectionTitle");
-const genreBar = document.getElementById("genreBar");
-const searchInput = document.getElementById("searchInput");
+const grid=document.getElementById("posterGrid");
+const titleEl=document.getElementById("sectionTitle");
+const genreBar=document.getElementById("genreBar");
+const searchInput=document.getElementById("searchInput");
 
-const genres = {
+const genres={
   movies:["All","Action","Adventure","Comedy","Drama","Horror","Sci-Fi","Romance"],
   series:["All","Action","Adventure","Comedy","Drama","Crime","Sci-Fi","Thriller"],
   anime:["All","Action","Adventure","Comedy","Drama","Fantasy","Romance","Mystery"]
 };
 
-function showStatus(message){
-  grid.innerHTML = `<div class="status">${message}</div>`;
+function showStatus(message,withRetry=false){
+  grid.innerHTML="";
+  const box=document.createElement("div");
+  box.className="status";
+  box.textContent=message;
+  if(withRetry){
+    const btn=document.createElement("button");
+    btn.className="retry";
+    btn.textContent="Try Again";
+    btn.onclick=loadContent;
+    box.appendChild(document.createElement("br"));
+    box.appendChild(btn);
+  }
+  grid.appendChild(box);
 }
 
 function setActiveNav(){
-  document.querySelectorAll(".nav-btn").forEach(btn=>{
+  document.querySelectorAll(".nav-btn[data-section]").forEach(btn=>{
     btn.classList.toggle("active",btn.dataset.section===currentSection);
   });
 }
 
 function renderGenres(){
-  genreBar.innerHTML = "";
-  (genres[currentSection] || ["All"]).forEach(genre=>{
+  genreBar.innerHTML="";
+  genres[currentSection].forEach(genre=>{
     const btn=document.createElement("button");
     btn.className="genre"+(genre===currentGenre?" active":"");
     btn.textContent=genre;
@@ -395,7 +466,6 @@ function renderGenres(){
 function goToSection(section){
   currentSection=section;
   currentGenre="All";
-  searchMode=false;
   searchInput.value="";
   setActiveNav();
   renderGenres();
@@ -403,26 +473,25 @@ function goToSection(section){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function normalizeMovie(item){
-  const m=item.meta || item;
-  return {
-    id:m.imdb_id || m.id || m.imdbId || Math.random().toString(36),
-    title:m.name || m.title || item.name || item.title || "Untitled",
-    poster:m.poster || m.images?.poster?.large || m.images?.poster?.medium || "",
-    year:m.year || m.releaseInfo || "",
-    rating:m.imdbRating || m.rating || "",
-    overview:m.description || m.plot || m.overview || "No description available.",
-    type:currentSection
-  };
+function moveSection(direction){
+  const sections=["movies","series","anime"];
+  let index=sections.indexOf(currentSection);
+  index=(index+direction+sections.length)%sections.length;
+  goToSection(sections[index]);
+}
+
+async function fetchJSON(url){
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  return response.json();
 }
 
 function normalizeAnime(item){
   return {
     id:item.mal_id,
-    title:item.title || item.title_english || "Untitled Anime",
+    title:item.title_english || item.title || "Anime",
     poster:item.images?.jpg?.large_image_url ||
-           item.images?.jpg?.image_url ||
-           item.images?.webp?.large_image_url || "",
+           item.images?.jpg?.image_url || "",
     year:item.year || item.aired?.prop?.from?.year || "",
     rating:item.score || "",
     overview:item.synopsis || "No description available.",
@@ -430,57 +499,72 @@ function normalizeAnime(item){
   };
 }
 
-async function fetchJSON(url){
-  const response=await fetch(url);
-  if(!response.ok) throw new Error("Network error: "+response.status);
-  return await response.json();
+function normalizeMovie(item){
+  const m=item.meta || item;
+  return {
+    id:m.id || m.imdb_id || Math.random(),
+    title:m.name || m.title || "Untitled",
+    poster:m.poster || m.images?.poster?.large || "",
+    year:m.year || m.releaseInfo || "",
+    rating:m.imdbRating || m.rating || "",
+    overview:m.description || m.plot || m.overview || "No description available.",
+    type:currentSection
+  };
 }
 
 async function loadContent(){
+  const thisRequest=++requestNumber;
   showStatus("Loading titles...");
-  titleEl.textContent =
-    currentSection==="movies" ? "Popular Movies" :
-    currentSection==="series" ? "Popular Series" : "Popular Anime";
 
-  document.getElementById("pageCount").textContent =
-    currentSection==="movies" ? "01 / 03" :
-    currentSection==="series" ? "02 / 03" : "03 / 03";
+  titleEl.textContent=
+    currentSection==="movies"?"Popular Movies":
+    currentSection==="series"?"Popular Series":"Popular Anime";
+
+  document.getElementById("pageCount").textContent=
+    currentSection==="movies"?"01 / 03":
+    currentSection==="series"?"02 / 03":"03 / 03";
 
   try{
     let items=[];
 
     if(currentSection==="anime"){
-      const url = currentGenre==="All"
-        ? `${JIKAN}/top/anime?filter=bypopularity&sfw=true&limit=24`
-        : `${JIKAN}/anime?genres=${getAnimeGenre(currentGenre)}&sfw=true&limit=24&order_by=popularity`;
+      let url=JIKAN+"/top/anime?filter=bypopularity&sfw=true&limit=24";
+
+      if(currentGenre!=="All"){
+        const genreIds={
+          Action:1,Adventure:2,Comedy:4,Drama:8,
+          Fantasy:10,Romance:22,Mystery:7
+        };
+        if(genreIds[currentGenre]){
+          url=JIKAN+"/anime?genres="+genreIds[currentGenre]+
+              "&sfw=true&limit=24&order_by=popularity";
+        }
+      }
+
       const data=await fetchJSON(url);
-      items=(data.data || []).map(normalizeAnime);
+      items=(data.data||[]).map(normalizeAnime);
     }else{
       const type=currentSection==="movies"?"movie":"series";
-      const genre=currentGenre==="All"?"":`?genre=${encodeURIComponent(currentGenre)}`;
-      const url=`${STREAMX}/catalog/${type}/top${genre}`;
+      const url=STREAMX+"/catalog/"+type+"/top?skip=0";
       const data=await fetchJSON(url);
-      items=(data.metas || data.results || data.items || []).map(normalizeMovie);
+      const list=data.metas||data.results||data.items||[];
+      items=list.map(normalizeMovie);
     }
 
-    allItems=items.filter(item=>item.poster);
+    if(thisRequest!==requestNumber)return;
+
+    const unique=new Map();
+    items.filter(x=>x.poster).forEach(x=>unique.set(x.id,x));
+    allItems=[...unique.values()];
     renderItems(allItems);
 
-    if(!allItems.length){
-      showStatus("No titles found. Please try again later.");
-    }
-  }catch(error){
-    console.error(error);
-    showStatus("Unable to load titles right now. Check your internet connection and try again.");
-  }
-}
+    if(!allItems.length)showStatus("No titles found. Try again later.",true);
 
-function getAnimeGenre(name){
-  const ids={
-    Action:1, Adventure:2, Comedy:4, Drama:8,
-    Fantasy:10, Romance:22, Mystery:7
-  };
-  return ids[name] || "";
+  }catch(error){
+    if(thisRequest!==requestNumber)return;
+    console.error(error);
+    showStatus("Unable to load titles. Check your internet and retry.",true);
+  }
 }
 
 function renderItems(items){
@@ -499,7 +583,7 @@ function renderItems(items){
     img.loading="lazy";
     img.src=item.poster;
     img.alt=item.title;
-    img.onerror=()=>{img.style.opacity=".2";};
+    img.onerror=()=>{img.style.opacity=".25";};
 
     const name=document.createElement("div");
     name.className="movie-title";
@@ -508,9 +592,9 @@ function renderItems(items){
     const meta=document.createElement("div");
     meta.className="movie-meta";
     meta.textContent=[
-      item.year || "",
-      item.rating ? "★ "+item.rating : ""
-    ].filter(Boolean).join("  ·  ") || "Explore title";
+      item.year||"",
+      item.rating?"★ "+item.rating:""
+    ].filter(Boolean).join(" · ");
 
     card.append(img,name,meta);
     card.onclick=()=>openDetails(item);
@@ -522,10 +606,10 @@ function openDetails(item){
   document.getElementById("detailPoster").src=item.poster;
   document.getElementById("detailTitle").textContent=item.title;
   document.getElementById("detailMeta").textContent=[
-    item.year || "",
-    item.rating ? "★ "+item.rating : "",
+    item.year||"",
+    item.rating?"★ "+item.rating:"",
     item.type.toUpperCase()
-  ].filter(Boolean).join("  ·  ");
+  ].filter(Boolean).join(" · ");
   document.getElementById("detailOverview").textContent=item.overview;
   document.getElementById("detailModal").classList.add("show");
 }
@@ -534,7 +618,22 @@ function closeModal(){
   document.getElementById("detailModal").classList.remove("show");
 }
 function closeModalOutside(event){
-  if(event.target.id==="detailModal") closeModal();
+  if(event.target.id==="detailModal")closeModal();
+}
+
+function openLocked(){
+  document.getElementById("lockedModal").classList.add("show");
+}
+function closeLocked(){
+  document.getElementById("lockedModal").classList.remove("show");
+}
+function closeLockedOutside(event){
+  if(event.target.id==="lockedModal")closeLocked();
+}
+
+function openSearch(){
+  searchInput.scrollIntoView({behavior:"smooth",block:"center"});
+  searchInput.focus();
 }
 
 searchInput.addEventListener("input",()=>{
@@ -542,16 +641,15 @@ searchInput.addEventListener("input",()=>{
   const query=searchInput.value.trim();
 
   if(!query){
-    searchMode=false;
     loadContent();
     return;
   }
 
-  searchTimer=setTimeout(()=>searchTitles(query),500);
+  searchTimer=setTimeout(()=>searchTitles(query),550);
 });
 
 async function searchTitles(query){
-  searchMode=true;
+  const thisRequest=++requestNumber;
   showStatus("Searching...");
 
   try{
@@ -559,27 +657,31 @@ async function searchTitles(query){
 
     if(currentSection==="anime"){
       const data=await fetchJSON(
-        `${JIKAN}/anime?q=${encodeURIComponent(query)}&sfw=true&limit=24`
+        JIKAN+"/anime?q="+encodeURIComponent(query)+"&sfw=true&limit=24"
       );
-      items=(data.data || []).map(normalizeAnime);
+      items=(data.data||[]).map(normalizeAnime);
     }else{
       const type=currentSection==="movies"?"movie":"series";
       const data=await fetchJSON(
-        `${STREAMX}/search?q=${encodeURIComponent(query)}&type=${type}`
+        STREAMX+"/search?q="+encodeURIComponent(query)+"&type="+type
       );
-      items=(data.metas || data.results || data.items || []).map(normalizeMovie);
+      const list=data.metas||data.results||data.items||[];
+      items=list.map(normalizeMovie);
     }
 
-    allItems=items.filter(item=>item.poster);
+    if(thisRequest!==requestNumber)return;
+    allItems=items.filter(x=>x.poster);
     renderItems(allItems);
     titleEl.textContent="Search Results";
+
   }catch(error){
+    if(thisRequest!==requestNumber)return;
     console.error(error);
-    showStatus("Search is temporarily unavailable.");
+    showStatus("Search unavailable. Please try again.");
   }
 }
 
-/* Swipe left/right anywhere outside poster cards */
+/* Swipe navigation */
 let touchStartX=0;
 let touchStartY=0;
 
@@ -591,9 +693,10 @@ document.addEventListener("touchstart",event=>{
 
 document.addEventListener("touchend",event=>{
   if(!touchStartX)return;
-  if(event.target.closest(".poster-row") ||
-     event.target.closest(".bottom-nav") ||
-     event.target.closest(".search-box")) {
+
+  if(event.target.closest(".poster-row")||
+     event.target.closest(".bottom-nav")||
+     event.target.closest(".search-box")){
     touchStartX=0;
     return;
   }
@@ -601,30 +704,24 @@ document.addEventListener("touchend",event=>{
   const dx=event.changedTouches[0].clientX-touchStartX;
   const dy=event.changedTouches[0].clientY-touchStartY;
 
-  if(Math.abs(dx)>75 && Math.abs(dx)>Math.abs(dy)*1.3){
-    const sections=["movies","series","anime"];
-    let index=sections.indexOf(currentSection);
-    index=dx<0 ? Math.min(index+1,2) : Math.max(index-1,0);
-    if(sections[index]!==currentSection) goToSection(sections[index]);
+  if(Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.3){
+    moveSection(dx<0?1:-1);
   }
   touchStartX=0;
 },{passive:true});
 
-/* Keyboard navigation */
 document.addEventListener("keydown",event=>{
-  if(event.key==="Escape")closeModal();
+  if(event.key==="Escape"){
+    closeModal();
+    closeLocked();
+  }
   if(document.activeElement===searchInput)return;
-
-  const sections=["movies","series","anime"];
-  let index=sections.indexOf(currentSection);
-
-  if(event.key==="ArrowRight" && index<2)goToSection(sections[index+1]);
-  if(event.key==="ArrowLeft" && index>0)goToSection(sections[index-1]);
+  if(event.key==="ArrowRight")moveSection(1);
+  if(event.key==="ArrowLeft")moveSection(-1);
 });
 
 renderGenres();
 loadContent();
 </script>
-
 </body>
 </html>

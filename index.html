@@ -1,370 +1,514 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NAVFLIX - Watch. Stream. Enjoy.</title>
+<meta name="theme-color" content="#09090d">
+<title>NAVFLIX — Entertainment Hub</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --red:#f00024;
-  --bg:#08090d;
-  --glass:rgba(255,255,255,.08);
+  --bg:#09090d;
+  --glass:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.16);
+  --red:#ed174c;
+  --muted:#aaaab7;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  background:var(--bg);
-  color:white;
+  margin:0;background:var(--bg);color:white;
   font-family:Arial,Helvetica,sans-serif;
   overflow-x:hidden;
 }
-html{scroll-behavior:smooth}
-button{cursor:pointer;font:inherit}
+body:before{
+  content:"";position:fixed;inset:-30%;
+  background:
+   radial-gradient(circle at 20% 20%,#7c174c55,transparent 35%),
+   radial-gradient(circle at 80% 60%,#183b7c55,transparent 35%);
+  filter:blur(70px);z-index:-1;
+  animation:aurora 12s ease-in-out infinite alternate;
+}
+@keyframes aurora{
+  to{transform:translate(7%,5%) rotate(12deg)}
+}
 header{
-  height:72px;padding:0 6%;
+  position:sticky;top:0;z-index:20;
   display:flex;align-items:center;justify-content:space-between;
-  position:fixed;top:0;width:100%;z-index:100;
-  background:rgba(5,5,8,.72);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(255,255,255,.08);
+  padding:14px 5%;
+  background:rgba(8,8,13,.68);
+  backdrop-filter:blur(22px);
+  border-bottom:1px solid #ffffff12;
 }
-.logo{font-size:27px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--red)}
-.logo i{font-style:normal;color:white}
-nav{display:flex;gap:25px}
-nav a{color:#ddd;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--red)}
-.header-right{display:flex;gap:12px;align-items:center}
-.search{
-  width:180px;padding:10px 14px;border-radius:22px;
-  background:var(--glass);border:1px solid #444;color:white;
-  outline:none;
+.brand{font-size:25px;font-weight:900;letter-spacing:1px}
+.brand span{color:var(--red)}
+.header-actions{display:flex;gap:10px;align-items:center}
+button{
+  color:white;background:transparent;border:0;
+  cursor:pointer;font-size:15px;
 }
-.profile{
-  width:36px;height:36px;border-radius:50%;
-  display:grid;place-items:center;background:var(--red);
-  font-weight:bold;
+.searchbox{
+  display:flex;align-items:center;gap:8px;
+  background:var(--glass);border:1px solid var(--line);
+  border-radius:30px;padding:9px 13px;
+}
+.searchbox input{
+  width:120px;background:none;border:0;outline:0;
+  color:white;font-size:14px;
 }
 .hero{
-  min-height:620px;padding:150px 7% 90px;
-  display:flex;align-items:center;position:relative;
+  min-height:390px;padding:65px 7% 50px;
+  display:flex;align-items:end;position:relative;
   overflow:hidden;
   background:
-  linear-gradient(90deg,#08090d 5%,rgba(8,9,13,.8) 45%,transparent),
-  linear-gradient(0deg,#08090d,transparent 65%),
-  radial-gradient(ellipse at 75% 40%,#76101f,#171020 45%,#08090d 75%);
+  linear-gradient(90deg,#09090d 5%,#09090dbb 48%,transparent),
+  linear-gradient(0deg,#09090d,transparent 75%),
+  url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600") center/cover;
 }
-.hero:before{
-  content:"";position:absolute;width:500px;height:500px;
-  right:5%;top:50px;border-radius:42% 58% 60% 40%;
-  background:linear-gradient(135deg,#f00024,#7b001b,#171020);
-  filter:blur(2px);opacity:.65;
-  animation:liquid 9s ease-in-out infinite alternate;
+.hero-content{max-width:600px;animation:rise .9s ease both}
+.hero h1{font-size:clamp(36px,7vw,66px);margin:12px 0}
+.hero p{color:#ddd;line-height:1.6;max-width:520px}
+.tag{color:#ff4774;font-weight:bold;letter-spacing:3px}
+.primary{
+  background:var(--red);padding:13px 22px;border-radius:30px;
+  font-weight:bold;margin-top:12px;
+  box-shadow:0 8px 30px #ed174c44;
 }
-@keyframes liquid{
-  0%{border-radius:42% 58% 60% 40%;transform:rotate(0deg) scale(1)}
-  50%{border-radius:65% 35% 40% 60%;transform:rotate(90deg) scale(1.08)}
-  100%{border-radius:35% 65% 60% 40%;transform:rotate(180deg) scale(.95)}
+@keyframes rise{
+  from{opacity:0;transform:translateY(35px)}
+  to{opacity:1;transform:translateY(0)}
 }
-.hero-content{position:relative;z-index:2;max-width:570px}
-.tag{
-  color:#ff5269;font-size:12px;letter-spacing:4px;
-  margin-bottom:20px;font-weight:bold;
+
+/* Liquid navigation */
+.nav-wrap{
+  position:sticky;top:65px;z-index:15;
+  display:flex;justify-content:center;
+  padding:12px 10px;
 }
-.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin-bottom:20px}
-.hero h1 span{color:var(--red)}
-.hero p{color:#ccc;line-height:1.7;max-width:480px}
-.hero-buttons{display:flex;gap:14px;margin-top:28px}
-.btn{
-  padding:13px 23px;border:0;border-radius:30px;
-  font-weight:bold;transition:.3s;
+.liquid-nav{
+  display:flex;align-items:center;gap:5px;
+  padding:7px;background:rgba(15,15,20,.68);
+  border:1px solid #ffffff35;border-radius:60px;
+  backdrop-filter:blur(25px);
+  box-shadow:0 12px 45px #0008,inset 0 1px 12px #ffffff16;
+  max-width:100%;overflow-x:auto;
 }
-.btn:hover{transform:scale(1.06)}
-.primary{background:var(--red);color:white}
-.secondary{
-  background:rgba(255,255,255,.13);color:white;
-  border:1px solid rgba(255,255,255,.2);
-  backdrop-filter:blur(12px);
+.nav-item{
+  position:relative;min-width:76px;padding:11px 15px;
+  border-radius:40px;color:#bbb;
+  display:flex;flex-direction:column;align-items:center;
+  gap:5px;white-space:nowrap;transition:.4s;
 }
-.section{padding:30px 6% 20px;scroll-margin-top:90px}
+.nav-item .ico{font-size:21px}
+.nav-item.active{
+  color:white;
+  background:linear-gradient(130deg,#ffffff35,#ffffff08);
+  box-shadow:inset 0 0 20px #ffffff18,0 0 22px #ffffff12;
+  transform:translateY(-2px);
+}
+.nav-item.active:after{
+  content:"";position:absolute;inset:0;border-radius:40px;
+  border:1px solid #ffffff30;pointer-events:none;
+}
+section{padding:20px 5% 35px}
 .section-title{
-  display:flex;justify-content:space-between;
-  align-items:center;margin-bottom:18px;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:17px;
 }
-.section-title h2{font-size:21px}
-.section-title span{color:#999;font-size:12px}
-.movie-row{
-  display:flex;gap:17px;overflow-x:auto;
-  padding:8px 3px 24px;scrollbar-width:none;
+.section-title h2{font-size:21px;margin:0}
+.section-title small{color:var(--muted)}
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+  gap:17px;
 }
-.movie-row::-webkit-scrollbar{display:none}
-.movie{
-  flex:0 0 175px;height:245px;position:relative;
-  border-radius:13px;overflow:hidden;cursor:pointer;
-  background:linear-gradient(145deg,#5b0b1c,#15151c);
-  border:1px solid rgba(255,255,255,.1);
-  transition:transform .45s cubic-bezier(.2,.8,.2,1),
-             border-radius .45s;
+.card{
+  min-width:0;cursor:pointer;
+  animation:rise .65s ease both;
+  transition:transform .35s,filter .35s;
 }
-.movie:hover{
-  transform:translateY(-9px) scale(1.04);
-  border-radius:23px;
-  border-color:#f00024;
-}
+.card:hover{transform:translateY(-8px) scale(1.025);filter:brightness(1.12)}
 .poster{
-  height:100%;width:100%;display:flex;
-  flex-direction:column;justify-content:flex-end;
-  padding:14px;
-  background:linear-gradient(0deg,rgba(0,0,0,.95),transparent 75%),
-  var(--poster);
+  width:100%;aspect-ratio:2/3;object-fit:cover;
+  border-radius:15px;background:#24242c;
+  border:1px solid #ffffff16;
+  box-shadow:0 10px 25px #0007;
 }
-.poster .symbol{
-  position:absolute;top:35px;left:0;width:100%;
-  text-align:center;font-size:65px;opacity:.7;
-  text-shadow:0 0 30px #ff1744;
+.card h3{
+  font-size:14px;margin:9px 2px 5px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.poster h3{font-size:16px;z-index:1}
-.poster small{color:#ccc;margin-top:6px;z-index:1}
-.movie .play{
-  position:absolute;top:12px;right:12px;
-  background:#f00024;border-radius:50%;
-  width:32px;height:32px;display:grid;place-items:center;
+.card p{font-size:12px;color:var(--muted);margin:0 2px}
+.status{
+  padding:25px;text-align:center;color:var(--muted);
 }
-.categories{
-  display:flex;gap:12px;overflow-x:auto;
-  scrollbar-width:none;padding:4px 0 15px;
+.loader{
+  width:28px;height:28px;border:3px solid #ffffff30;
+  border-top-color:var(--red);border-radius:50%;
+  animation:spin .8s linear infinite;margin:12px auto;
 }
-.category{
-  flex:0 0 auto;padding:11px 22px;
-  border-radius:30px;background:var(--glass);
-  border:1px solid #333;color:white;
-  transition:.3s;
+@keyframes spin{to{transform:rotate(360deg)}}
+.info-panel{
+  display:none;position:fixed;inset:0;z-index:50;
+  background:#000b;backdrop-filter:blur(12px);
+  align-items:center;justify-content:center;padding:20px;
 }
-.category:hover,.category.active{
-  background:var(--red);border-color:var(--red);
-  transform:translateY(-3px);
+.info-box{
+  width:min(600px,100%);max-height:85vh;overflow:auto;
+  background:#17171f;border:1px solid var(--line);
+  border-radius:24px;padding:22px;
+  animation:rise .3s ease;
 }
-.empty{color:#aaa;padding:20px}
+.info-box img{width:120px;border-radius:12px;float:left;margin:0 18px 12px 0}
+.close{float:right;font-size:25px}
+.info-box p{color:#ccc;line-height:1.6}
+.info-box a{color:#ff6b91}
 footer{
-  margin-top:60px;padding:35px 6%;
-  text-align:center;border-top:1px solid #222;color:#888;
+  padding:35px 15px;text-align:center;color:#888;
+  border-top:1px solid #ffffff14;font-size:13px;
 }
-footer b{color:var(--red)}
-.modal{
-  position:fixed;inset:0;z-index:200;
-  background:rgba(0,0,0,.85);backdrop-filter:blur(15px);
-  display:none;align-items:center;justify-content:center;padding:20px;
-}
-.modal.show{display:flex}
-.modal-box{
-  width:min(500px,100%);padding:30px;
-  border-radius:25px;background:#17171d;
-  border:1px solid #444;position:relative;
-  animation:pop .35s ease;
-}
-@keyframes pop{
-  from{transform:scale(.8);opacity:0}
-  to{transform:scale(1);opacity:1}
-}
-.close{
-  position:absolute;right:17px;top:15px;
-  border:0;background:#333;color:white;
-  border-radius:50%;width:32px;height:32px;
-}
-.modal-box h2{margin:15px 0}
-.modal-box p{color:#bbb;line-height:1.6}
-.modal-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.glass-orb{
-  position:fixed;width:220px;height:220px;
-  border-radius:50%;pointer-events:none;z-index:-1;
-  background:radial-gradient(circle,rgba(240,0,36,.12),transparent 70%);
-  filter:blur(20px);animation:float 12s infinite alternate;
-}
-@keyframes float{
-  from{transform:translate(0,0)}
-  to{transform:translate(65vw,65vh)}
-}
-@media(max-width:700px){
-  header{height:62px;padding:0 4%}
-  nav{display:none}
-  .logo{font-size:22px}
-  .search{width:125px;padding:9px}
-  .hero{min-height:560px;padding:130px 6% 70px}
-  .hero:before{width:280px;height:280px;right:-70px;top:100px}
-  .movie{flex-basis:145px;height:210px}
-  .section{padding-left:4%;padding-right:4%}
-  .section-title h2{font-size:18px}
+@media(max-width:520px){
+  header{padding:12px 4%}
+  .brand{font-size:21px}
+  .searchbox input{width:75px}
+  .hero{min-height:340px;padding:45px 6%}
+  .nav-wrap{top:59px}
+  .nav-item{min-width:65px;padding:10px 12px;font-size:12px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  section{padding-left:4%;padding-right:4%}
 }
 </style>
 </head>
 
 <body>
-<div class="glass-orb"></div>
 
 <header>
-  <div class="logo">NAV<i>F</i><span>LIX</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#trending">Trending</a>
-    <a href="#movies">Movies</a>
-    <a href="#series">Web Series</a>
-    <a href="#mylist">My List</a>
-  </nav>
-  <div class="header-right">
-    <input class="search" id="search" placeholder="Search..." />
-    <div class="profile">N</div>
+  <div class="brand">NAV<span>FLIX</span></div>
+  <div class="header-actions">
+    <div class="searchbox">
+      <span>⌕</span>
+      <input id="searchInput" placeholder="Search..." />
+      <button onclick="searchContent()">↵</button>
+    </div>
   </div>
 </header>
 
-<main>
-<section class="hero" id="home">
+<div class="hero">
   <div class="hero-content">
-    <div class="tag">WELCOME TO NAVFLIX</div>
-    <h1>Unlimited <span>Entertainment.</span></h1>
-    <p>Discover movies, web series and amazing stories.
-       Your entertainment journey starts here.</p>
-    <div class="hero-buttons">
-      <button class="btn primary" onclick="showFeatured()">▶ Explore Now</button>
-      <button class="btn secondary" onclick="scrollToSection('trending')">Discover More</button>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-title"><h2>Explore Categories</h2></div>
-  <div class="categories" id="categories">
-    <button class="category active" onclick="filterCategory('All',this)">All</button>
-    <button class="category" onclick="filterCategory('Movie',this)">Movies</button>
-    <button class="category" onclick="filterCategory('Series',this)">Web Series</button>
-    <button class="category" onclick="filterCategory('Bollywood',this)">Bollywood</button>
-    <button class="category" onclick="filterCategory('Hollywood',this)">Hollywood</button>
-    <button class="category" onclick="filterCategory('Anime',this)">Anime</button>
-  </div>
-</section>
-
-<section class="section" id="trending">
-  <div class="section-title"><h2>🔥 Trending Now</h2><span>Discover popular picks</span></div>
-  <div class="movie-row" id="trendingRow"></div>
-</section>
-
-<section class="section" id="movies">
-  <div class="section-title"><h2>🎬 Popular Movies</h2><span>Movie collection</span></div>
-  <div class="movie-row" id="movieRow"></div>
-</section>
-
-<section class="section" id="series">
-  <div class="section-title"><h2>📺 Web Series</h2><span>Stories worth watching</span></div>
-  <div class="movie-row" id="seriesRow"></div>
-</section>
-
-<section class="section" id="mylist">
-  <div class="section-title"><h2>❤️ My Watchlist</h2><span>Saved titles</span></div>
-  <div class="movie-row" id="watchlistRow"></div>
-</section>
-
-<section class="section" id="results" style="display:none">
-  <div class="section-title"><h2>Search Results</h2></div>
-  <div class="movie-row" id="searchRow"></div>
-</section>
-</main>
-
-<footer>
-  <div class="logo">NAV<span>FLIX</span></div>
-  <p style="margin-top:12px">WATCH • STREAM • ENJOY</p>
-  <p style="margin-top:18px;font-size:12px">© 2026 NAVFLIX. All rights reserved.</p>
-  <p style="margin-top:8px;font-size:11px">A movie discovery demo. Video playback requires authorized content.</p>
-</footer>
-
-<div class="modal" id="modal" onclick="closeOutside(event)">
-  <div class="modal-box">
-    <button class="close" onclick="closeModal()">✕</button>
-    <div id="modalSymbol" style="font-size:65px">🎬</div>
-    <h2 id="modalTitle">Title</h2>
-    <p id="modalInfo"></p>
-    <div class="modal-actions">
-      <button class="btn primary" onclick="saveCurrent()">＋ My List</button>
-      <button class="btn secondary" onclick="closeModal()">Close</button>
-    </div>
+    <div class="tag">YOUR ENTERTAINMENT WORLD</div>
+    <h1>Discover.<br>Explore. Enjoy.</h1>
+    <p>Explore movies, series and anime in one beautiful place. Find details, artwork, ratings and legal viewing options.</p>
+    <button class="primary" onclick="showCategory('movie')">Explore Movies →</button>
   </div>
 </div>
 
+<div class="nav-wrap">
+  <nav class="liquid-nav">
+    <button class="nav-item active" data-cat="home" onclick="showCategory('home')">
+      <span class="ico">⌂</span>Home
+    </button>
+    <button class="nav-item" data-cat="movie" onclick="showCategory('movie')">
+      <span class="ico">🎬</span>Movies
+    </button>
+    <button class="nav-item" data-cat="series" onclick="showCategory('series')">
+      <span class="ico">📺</span>Series
+    </button>
+    <button class="nav-item" data-cat="anime" onclick="showCategory('anime')">
+      <span class="ico">🌸</span>Anime
+    </button>
+    <button class="nav-item" data-cat="manga" onclick="showCategory('manga')">
+      <span class="ico">📖</span>Manga
+    </button>
+    <button class="nav-item" data-cat="novel" onclick="showCategory('novel')">
+      <span class="ico">📚</span>Novel
+    </button>
+  </nav>
+</div>
+
+<main id="mainContent">
+  <section>
+    <div class="section-title">
+      <h2>🔥 Trending Movies</h2>
+      <small>Discover something new</small>
+    </div>
+    <div class="cards" id="homeMovies"></div>
+  </section>
+  <section>
+    <div class="section-title"><h2>📺 Popular Series</h2></div>
+    <div class="cards" id="homeSeries"></div>
+  </section>
+  <section>
+    <div class="section-title"><h2>🌸 Anime World</h2></div>
+    <div class="cards" id="homeAnime"></div>
+  </section>
+</main>
+
+<div class="info-panel" id="infoPanel" onclick="closeInfo(event)">
+  <div class="info-box" id="infoBox">
+    <button class="close" onclick="hideInfo()">×</button>
+    <div id="infoContent"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="brand">NAV<span>FLIX</span></div>
+  <p>Discover entertainment. Explore stories.</p>
+  <p>Metadata and artwork are provided by StreamX API and its upstream sources.</p>
+  <p>© 2026 NAVFLIX</p>
+</footer>
+
 <script>
-const films = [
- {id:1,title:"The Red Horizon",type:"Movie",category:"Hollywood",year:2026,genre:"Action • Adventure",symbol:"🌅",color:"#6d1024",trending:true},
- {id:2,title:"Dream World",type:"Series",category:"Anime",year:2025,genre:"Fantasy • Anime",symbol:"🌌",color:"#24246d",trending:true},
- {id:3,title:"The Last Kingdom",type:"Movie",category:"Hollywood",year:2025,genre:"Drama • History",symbol:"⚔️",color:"#50351b",trending:true},
- {id:4,title:"Dil Ki Duniya",type:"Movie",category:"Bollywood",year:2026,genre:"Romance • Drama",symbol:"❤️",color:"#7b173b"},
- {id:5,title:"Cyber City",type:"Series",category:"Hollywood",year:2026,genre:"Sci-Fi • Thriller",symbol:"🌃",color:"#153e62",trending:true},
- {id:6,title:"Mystery House",type:"Movie",category:"Hollywood",year:2024,genre:"Mystery • Thriller",symbol:"🏚️",color:"#33422c"},
- {id:7,title:"Ninja Legend",type:"Series",category:"Anime",year:2025,genre:"Action • Anime",symbol:"🥷",color:"#452060"},
- {id:8,title:"Bihar Diaries",type:"Series",category:"Bollywood",year:2026,genre:"Drama • India",symbol:"🌾",color:"#76501a"},
- {id:9,title:"Ocean Secret",type:"Movie",category:"Hollywood",year:2025,genre:"Adventure",symbol:"🌊",color:"#12536c"},
- {id:10,title:"The Game",type:"Series",category:"Hollywood",year:2026,genre:"Suspense",symbol:"🎮",color:"#461c50"}
-];
+const API = "https://api.streamx.qzz.io";
+const COUNTRY = "IN";
 
-let currentFilm=null;
-let watchlist=JSON.parse(localStorage.getItem("navflixList")||"[]");
+const main = document.getElementById("mainContent");
+const searchInput = document.getElementById("searchInput");
 
-function makeCard(f){
- return `<div class="movie" onclick="openFilm(${f.id})">
- <div class="poster" style="--poster:linear-gradient(145deg,${f.color},#101015)">
- <div class="symbol">${f.symbol}</div>
- <div class="play">▶</div>
- <h3>${f.title}</h3><small>${f.year} • ${f.type}</small>
- </div></div>`;
-}
-function render(){
- document.getElementById("trendingRow").innerHTML=films.filter(f=>f.trending).map(makeCard).join("");
- document.getElementById("movieRow").innerHTML=films.filter(f=>f.type==="Movie").map(makeCard).join("");
- document.getElementById("seriesRow").innerHTML=films.filter(f=>f.type==="Series").map(makeCard).join("");
- renderWatchlist();
-}
-function renderWatchlist(){
- let saved=films.filter(f=>watchlist.includes(f.id));
- document.getElementById("watchlistRow").innerHTML=saved.length?saved.map(makeCard).join():'<p class="empty">Your watchlist is empty. Open a title and add it here.</p>';
-}
-function openFilm(id){
- currentFilm=films.find(f=>f.id===id);
- if(!currentFilm)return;
- document.getElementById("modalSymbol").textContent=currentFilm.symbol;
- document.getElementById("modalTitle").textContent=currentFilm.title;
- document.getElementById("modalInfo").textContent=
- currentFilm.year+" • "+currentFilm.type+" • "+currentFilm.category+" • "+currentFilm.genre+
- ". This is a discovery preview. Authorized playback can be connected later.";
- document.getElementById("modal").classList.add("show");
-}
-function saveCurrent(){
- if(!currentFilm)return;
- if(!watchlist.includes(currentFilm.id))watchlist.push(currentFilm.id);
- localStorage.setItem("navflixList",JSON.stringify(watchlist));
- renderWatchlist();
- closeModal();
-}
-function closeModal(){document.getElementById("modal").classList.remove("show")}
-function closeOutside(e){if(e.target.id==="modal")closeModal()}
-function showFeatured(){openFilm(1)}
-function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
-
-function filterCategory(category,button){
- document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- let filtered=category==="All"?films:films.filter(f=>f.type===category||f.category===category);
- document.getElementById("results").style.display="block";
- document.getElementById("searchRow").innerHTML=filtered.length?
- filtered.map(makeCard).join():'<p class="empty">No titles found.</p>';
- scrollToSection("results");
+function safeText(value){
+  return String(value || "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
 }
 
-document.getElementById("search").addEventListener("input",function(){
- let q=this.value.toLowerCase().trim();
- if(!q){document.getElementById("results").style.display="none";return}
- let found=films.filter(f=>(f.title+" "+f.category+" "+f.type+" "+f.genre).toLowerCase().includes(q));
- document.getElementById("results").style.display="block";
- document.getElementById("searchRow").innerHTML=found.length?
- found.map(makeCard).join():'<p class="empty">No matching titles found.</p>';
+function titleOf(item){
+  return item.name || item.title || item.originalName || "Untitled";
+}
+function imageOf(item){
+  return item.poster ||
+    item.images?.poster?.medium ||
+    item.images?.poster?.large ||
+    item.posterUrl ||
+    "";
+}
+function yearOf(item){
+  return item.year || item.releaseInfo || item.releaseDate?.slice?.(0,4) || "";
+}
+function idOf(item){
+  return item.imdb_id || item.imdbId || item.id || "";
+}
+
+function cardHTML(item,type){
+  const title = safeText(titleOf(item));
+  const poster = imageOf(item);
+  const year = safeText(yearOf(item));
+  const rating = item.imdbRating || item.rating || "";
+  const safePoster = poster ? safeText(poster) : "";
+  const encoded = encodeURIComponent(JSON.stringify({
+    title:titleOf(item),
+    poster,
+    year:yearOf(item),
+    rating,
+    id:idOf(item),
+    type,
+    overview:item.description || item.overview || item.plot || ""
+  }));
+
+  return `
+  <article class="card" onclick="openItem('${encoded}')">
+    <img class="poster" loading="lazy"
+      src="${safePoster}"
+      onerror="this.src='https://placehold.co/300x450/20202a/ffffff?text=NAVFLIX'">
+    <h3>${title}</h3>
+    <p>${year || type.toUpperCase()} ${rating ? " • ★ "+safeText(rating) : ""}</p>
+  </article>`;
+}
+
+async function getJSON(url){
+  const response = await fetch(url);
+  if(!response.ok) throw new Error("API request failed: "+response.status);
+  return response.json();
+}
+
+function getMetas(data){
+  if(Array.isArray(data)) return data;
+  return data.metas || data.results || data.items || [];
+}
+
+async function loadCatalog(type, target, label){
+  const el = document.getElementById(target);
+  if(!el) return;
+  el.innerHTML = '<div class="status"><div class="loader"></div>Loading '+label+'...</div>';
+
+  try{
+    const data = await getJSON(`${API}/catalog/${type}/top?skip=0`);
+    const items = getMetas(data);
+    el.innerHTML = items.length
+      ? items.map(item=>cardHTML(item,type)).join("")
+      : '<div class="status">No titles found.</div>';
+  }catch(error){
+    el.innerHTML = '<div class="status">Could not load '+label+'. Please try again.</div>';
+    console.error(error);
+  }
+}
+
+async function loadAnime(target){
+  const el = document.getElementById(target);
+  if(!el) return;
+  el.innerHTML = '<div class="status"><div class="loader"></div>Loading Anime...</div>';
+
+  try{
+    const data = await getJSON(`${API}/anime/search?q=popular`);
+    const items = getMetas(data);
+    el.innerHTML = items.length
+      ? items.map(item=>cardHTML(item,"anime")).join("")
+      : '<div class="status">No anime found.</div>';
+  }catch(error){
+    el.innerHTML = '<div class="status">Anime could not load right now.</div>';
+    console.error(error);
+  }
+}
+
+function setActive(category){
+  document.querySelectorAll(".nav-item").forEach(button=>{
+    button.classList.toggle("active",button.dataset.cat===category);
+  });
+}
+
+function showCategory(category){
+  setActive(category);
+  main.innerHTML = "";
+
+  if(category==="home"){
+    main.innerHTML = `
+      <section><div class="section-title"><h2>🔥 Trending Movies</h2></div><div class="cards" id="homeMovies"></div></section>
+      <section><div class="section-title"><h2>📺 Popular Series</h2></div><div class="cards" id="homeSeries"></div></section>
+      <section><div class="section-title"><h2>🌸 Anime World</h2></div><div class="cards" id="homeAnime"></div></section>`;
+    loadCatalog("movie","homeMovies","movies");
+    loadCatalog("series","homeSeries","series");
+    loadAnime("homeAnime");
+    window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+
+  if(category==="manga" || category==="novel"){
+    const isManga = category==="manga";
+    main.innerHTML = `
+      <section>
+        <div class="section-title"><h2>${isManga?"📖 Manga":"📚 Novels"}</h2></div>
+        <div class="status">
+          <h2>${isManga?"Manga":"Novel"} section coming soon</h2>
+          <p>StreamX API does not currently provide this catalogue.</p>
+        </div>
+      </section>`;
+    return;
+  }
+
+  const heading = category==="movie"?"🎬 Movies":category==="series"?"📺 Web Series":"🌸 Anime";
+  main.innerHTML = `
+    <section>
+      <div class="section-title"><h2>${heading}</h2><small>NAVFLIX collection</small></div>
+      <div class="cards" id="categoryCards"></div>
+    </section>`;
+  if(category==="anime") loadAnime("categoryCards");
+  else loadCatalog(category,"categoryCards",category);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function searchContent(){
+  const query = searchInput.value.trim();
+  if(!query) return;
+
+  setActive("");
+  main.innerHTML = `
+    <section>
+      <div class="section-title"><h2>Search: ${safeText(query)}</h2></div>
+      <div class="cards" id="searchResults"></div>
+    </section>`;
+  const el = document.getElementById("searchResults");
+  el.innerHTML = '<div class="status"><div class="loader"></div>Searching...</div>';
+
+  try{
+    const [movies,series,anime] = await Promise.allSettled([
+      getJSON(`${API}/search?q=${encodeURIComponent(query)}&type=movie`),
+      getJSON(`${API}/search?q=${encodeURIComponent(query)}&type=series`),
+      getJSON(`${API}/anime/search?q=${encodeURIComponent(query)}`)
+    ]);
+
+    let items = [];
+    if(movies.status==="fulfilled")
+      items.push(...getMetas(movies.value).map(x=>({...x,_type:"movie"})));
+    if(series.status==="fulfilled")
+      items.push(...getMetas(series.value).map(x=>({...x,_type:"series"})));
+    if(anime.status==="fulfilled")
+      items.push(...getMetas(anime.value).map(x=>({...x,_type:"anime"})));
+
+    el.innerHTML = items.length
+      ? items.map(item=>cardHTML(item,item._type)).join("")
+      : '<div class="status">No results found. Try another title.</div>';
+  }catch(error){
+    el.innerHTML = '<div class="status">Search failed. Please try again.</div>';
+  }
+}
+
+searchInput.addEventListener("keydown",e=>{
+  if(e.key==="Enter") searchContent();
 });
-render();
+
+function openItem(encoded){
+  try{
+    const item = JSON.parse(decodeURIComponent(encoded));
+    const panel = document.getElementById("infoPanel");
+    const content = document.getElementById("infoContent");
+
+    content.innerHTML = `
+      ${item.poster?`<img src="${safeText(item.poster)}" alt="">`:""}
+      <h2>${safeText(item.title)}</h2>
+      <p>${safeText(item.year)} ${item.rating?" • ★ "+safeText(item.rating):""}</p>
+      <p>${safeText(item.overview || "More information is not available.")}</p>
+      <div style="clear:both"></div>
+      <p style="color:#aaa">Viewing options depend on your country and the title's availability.</p>
+      <button class="primary" onclick="findWhereToWatch('${safeText(item.type)}','${safeText(item.id)}')">
+        Where to Watch
+      </button>
+    `;
+    panel.style.display="flex";
+  }catch(e){console.error(e)}
+}
+
+async function findWhereToWatch(type,id){
+  if(!id){
+    alert("Viewing availability is not available for this title.");
+    return;
+  }
+  try{
+    const data = await getJSON(`${API}/streaming/${type}/${encodeURIComponent(id)}?country=${COUNTRY}`);
+    const providers = data.providers || [];
+    if(!providers.length){
+      alert("No viewing options were returned for this title in India.");
+      return;
+    }
+    const links = providers.map(provider=>
+      `${provider.name}: ${provider.webUrl || "Link unavailable"}`
+    ).join("\n");
+    alert("Available viewing options:\n\n"+links);
+  }catch(error){
+    alert("Viewing options could not be loaded right now.");
+  }
+}
+
+function hideInfo(){
+  document.getElementById("infoPanel").style.display="none";
+}
+function closeInfo(event){
+  if(event.target.id==="infoPanel") hideInfo();
+}
+
+/* Liquid-like reveal while scrolling */
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity="1";
+      entry.target.style.transform="translateY(0)";
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.08});
+
+document.addEventListener("DOMContentLoaded",()=>{
+  showCategory("home");
+});
 </script>
 </body>
-  </html>
+</html>
+
       

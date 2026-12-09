@@ -303,8 +303,8 @@ const nav=document.getElementById("bottomNav");
 const modal=document.getElementById("detailsModal");
 
 let activeCategory="movies";
-let allData={movies:[],series:[],anime:[]};
-let loaded={movies:false,series:false,anime:false};
+let allData={movies:[],series:[],anime:[],18+:[]};
+let loaded={movies:false,series:false,anime:false,18+:false};
 let loading={};
 let scrollTimer;
 let navMoving=false;
@@ -406,15 +406,10 @@ function centerActiveButton(){
  setTimeout(()=>navMoving=false,500);
 }
 
-function setCategory(category){
- if(category==="locked"){
-  showLocked();
-  return;
- }
-
  activeCategory=category;
  title.textContent=category==="movies"?"Movies":
                    category==="series"?"Series":"Anime";
+                   category==="adults"?"adults":"18+";
 
  nav.querySelectorAll(".nav-item").forEach(button=>{
   button.classList.toggle("active",button.dataset.category===category);
@@ -423,16 +418,6 @@ function setCategory(category){
  centerActiveButton();
  render();
  loadCategory(category);
-}
-
-function showLocked(){
- document.getElementById("modalContent").innerHTML=`
-  <div class="lock-message">
-   <div class="big-lock">🔒</div>
-   <h2>18+ Locked</h2>
-   <p>This category is locked and unavailable.</p>
-  </div>`;
- modal.classList.add("show");
 }
 
 function openDetails(item){

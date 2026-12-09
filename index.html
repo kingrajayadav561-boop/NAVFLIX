@@ -18,7 +18,7 @@
 body{
   background:var(--bg);
   color:white;
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
   min-height:100vh;
   overflow-x:hidden;
 }
@@ -46,8 +46,9 @@ header{
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:12px;
   padding:15px 5%;
-  background:#080808c9;
+  background:#080808d9;
   backdrop-filter:blur(22px);
   border-bottom:1px solid #ffffff12;
 }
@@ -55,13 +56,14 @@ header{
   font-size:25px;
   font-weight:900;
   letter-spacing:2px;
+  white-space:nowrap;
 }
 .logo span{color:var(--red)}
 .search-box{
   display:flex;
   align-items:center;
   gap:9px;
-  width:min(240px,48vw);
+  width:min(250px,55vw);
   padding:10px 14px;
   border:1px solid var(--border);
   border-radius:30px;
@@ -119,7 +121,7 @@ header{
   max-width:450px;
   font-size:14px;
 }
-.hero-actions{display:flex;gap:12px;margin-top:25px}
+.hero-actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
 .primary-btn,.secondary-btn{
   border:0;border-radius:30px;
   padding:12px 21px;font-weight:bold;
@@ -130,26 +132,11 @@ header{
   border:1px solid var(--border);
 }
 
-.section-arrows{
-  display:flex;
-  justify-content:space-between;
-  padding:0 5%;
-  margin:0 0 16px;
-}
-.section-arrows button{
-  width:43px;height:43px;
-  border-radius:50%;
-  border:1px solid var(--border);
-  background:var(--glass);
-  font-size:27px;
-}
-.section-arrows button:active{background:var(--red)}
-
 .section-head{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin:20px 5% 17px;
+  margin:25px 5% 17px;
 }
 .section-head h2{font-size:21px}
 .section-head small{color:#999}
@@ -220,6 +207,7 @@ header{
   border-radius:20px;
 }
 
+/* Floating glass category slider */
 .bottom-nav{
   position:fixed;
   z-index:100;
@@ -227,23 +215,32 @@ header{
   left:50%;
   transform:translateX(-50%);
   display:flex;
-  gap:4px;
-  padding:8px;
+  align-items:center;
+  gap:7px;
+  width:94%;
+  max-width:420px;
+  padding:9px;
   border:1px solid #ffffff25;
-  border-radius:28px;
-  background:#171719d9;
+  border-radius:30px;
+  background:rgba(20,20,23,.84);
   backdrop-filter:blur(25px);
   box-shadow:0 12px 40px #000b;
-  max-width:97vw;
   overflow-x:auto;
+  scrollbar-width:none;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-x;
 }
+.bottom-nav::-webkit-scrollbar{display:none}
 .nav-btn{
+  flex:1 0 auto;
+  scroll-snap-align:center;
   border:0;
   background:transparent;
   color:#aaa;
-  border-radius:22px;
-  padding:11px 13px;
-  font-size:11px;
+  border-radius:25px;
+  padding:12px 17px;
+  font-size:12px;
   white-space:nowrap;
 }
 .nav-btn.active{
@@ -298,15 +295,6 @@ header{
   font-size:20px;
 }
 .modal-info{padding-right:25px}
-
-.locked-box{
-  text-align:center;
-  padding:35px 15px;
-}
-.locked-box h2{margin-bottom:12px}
-.locked-box p{color:#aaa;line-height:1.6}
-.lock-icon{font-size:45px;margin-bottom:15px}
-
 footer{
   color:#777;
   text-align:center;
@@ -320,7 +308,7 @@ footer{
   .hero{min-height:320px;padding:30px 7%;margin:15px 3% 22px}
   .poster-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
   .section-head h2{font-size:18px}
-  .nav-btn{padding:10px 11px;font-size:10px}
+  .nav-btn{padding:11px 15px;font-size:11px}
   .modal-content{grid-template-columns:105px 1fr;gap:13px}
 }
 </style>
@@ -348,11 +336,6 @@ footer{
   </div>
 </section>
 
-<div class="section-arrows">
-  <button onclick="moveSection(-1)" aria-label="Previous category">‹</button>
-  <button onclick="moveSection(1)" aria-label="Next category">›</button>
-</div>
-
 <main>
   <div class="section-head">
     <h2 id="sectionTitle">Popular Movies</h2>
@@ -371,12 +354,13 @@ footer{
   Posters and information belong to their respective owners.
 </footer>
 
-<nav class="bottom-nav">
-  <button class="nav-btn active" data-section="movies" onclick="goToSection('movies')">⌂ Movies</button>
-  <button class="nav-btn" data-section="series" onclick="goToSection('series')">▣ Series</button>
-  <button class="nav-btn" data-section="anime" onclick="goToSection('anime')">✦ Anime</button>
-  <button class="nav-btn" onclick="openSearch()">⌕ Search</button>
-  <button class="nav-btn" onclick="openLocked()">🔞 18+</button>
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-btn active" data-section="movies"
+    onclick="goToSection('movies')">⌂ Movies</button>
+  <button class="nav-btn" data-section="series"
+    onclick="goToSection('series')">▣ Series</button>
+  <button class="nav-btn" data-section="anime"
+    onclick="goToSection('anime')">✦ Anime</button>
 </nav>
 
 <div class="modal" id="detailModal" onclick="closeModalOutside(event)">
@@ -390,17 +374,6 @@ footer{
         <br>
         <p id="detailOverview">Details</p>
       </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="lockedModal" onclick="closeLockedOutside(event)">
-  <div class="modal-card">
-    <button class="close" onclick="closeLocked()">×</button>
-    <div class="locked-box">
-      <div class="lock-icon">🔒</div>
-      <h2>18+ Section Locked</h2>
-      <p>This section is not available. NAVFLIX is currently showing general-audience content.</p>
     </div>
   </div>
 </div>
@@ -419,6 +392,7 @@ const grid=document.getElementById("posterGrid");
 const titleEl=document.getElementById("sectionTitle");
 const genreBar=document.getElementById("genreBar");
 const searchInput=document.getElementById("searchInput");
+const bottomNav=document.getElementById("bottomNav");
 
 const genres={
   movies:["All","Action","Adventure","Comedy","Drama","Horror","Sci-Fi","Romance"],
@@ -426,12 +400,13 @@ const genres={
   anime:["All","Action","Adventure","Comedy","Drama","Fantasy","Romance","Mystery"]
 };
 
-function showStatus(message,withRetry=false){
+function showStatus(message,retry=false){
   grid.innerHTML="";
   const box=document.createElement("div");
   box.className="status";
   box.textContent=message;
-  if(withRetry){
+
+  if(retry){
     const btn=document.createElement("button");
     btn.className="retry";
     btn.textContent="Try Again";
@@ -446,6 +421,19 @@ function setActiveNav(){
   document.querySelectorAll(".nav-btn[data-section]").forEach(btn=>{
     btn.classList.toggle("active",btn.dataset.section===currentSection);
   });
+}
+
+function centerActiveNav(){
+  const active=bottomNav.querySelector(
+    `[data-section="${currentSection}"]`
+  );
+  if(active){
+    active.scrollIntoView({
+      behavior:"smooth",
+      block:"nearest",
+      inline:"center"
+    });
+  }
 }
 
 function renderGenres(){
@@ -468,16 +456,10 @@ function goToSection(section){
   currentGenre="All";
   searchInput.value="";
   setActiveNav();
+  centerActiveNav();
   renderGenres();
   loadContent();
   window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function moveSection(direction){
-  const sections=["movies","series","anime"];
-  let index=sections.indexOf(currentSection);
-  index=(index+direction+sections.length)%sections.length;
-  goToSection(sections[index]);
 }
 
 async function fetchJSON(url){
@@ -507,7 +489,8 @@ function normalizeMovie(item){
     poster:m.poster || m.images?.poster?.large || "",
     year:m.year || m.releaseInfo || "",
     rating:m.imdbRating || m.rating || "",
-    overview:m.description || m.plot || m.overview || "No description available.",
+    overview:m.description || m.plot || m.overview ||
+             "No description available.",
     type:currentSection
   };
 }
@@ -558,8 +541,9 @@ async function loadContent(){
     allItems=[...unique.values()];
     renderItems(allItems);
 
-    if(!allItems.length)showStatus("No titles found. Try again later.",true);
-
+    if(!allItems.length){
+      showStatus("No titles found. Try again later.",true);
+    }
   }catch(error){
     if(thisRequest!==requestNumber)return;
     console.error(error);
@@ -621,21 +605,7 @@ function closeModalOutside(event){
   if(event.target.id==="detailModal")closeModal();
 }
 
-function openLocked(){
-  document.getElementById("lockedModal").classList.add("show");
-}
-function closeLocked(){
-  document.getElementById("lockedModal").classList.remove("show");
-}
-function closeLockedOutside(event){
-  if(event.target.id==="lockedModal")closeLocked();
-}
-
-function openSearch(){
-  searchInput.scrollIntoView({behavior:"smooth",block:"center"});
-  searchInput.focus();
-}
-
+/* Search */
 searchInput.addEventListener("input",()=>{
   clearTimeout(searchTimer);
   const query=searchInput.value.trim();
@@ -644,7 +614,6 @@ searchInput.addEventListener("input",()=>{
     loadContent();
     return;
   }
-
   searchTimer=setTimeout(()=>searchTitles(query),550);
 });
 
@@ -673,7 +642,6 @@ async function searchTitles(query){
     allItems=items.filter(x=>x.poster);
     renderItems(allItems);
     titleEl.textContent="Search Results";
-
   }catch(error){
     if(thisRequest!==requestNumber)return;
     console.error(error);
@@ -681,7 +649,52 @@ async function searchTitles(query){
   }
 }
 
-/* Swipe navigation */
+/* Category slider: select the category nearest the centre
+   after the user finishes scrolling the navigation bar. */
+let navScrollTimer;
+let isProgrammaticScroll=false;
+
+function selectNearestCategory(){
+  const buttons=[...bottomNav.querySelectorAll("[data-section]")];
+  if(!buttons.length)return;
+
+  const navCenter=bottomNav.getBoundingClientRect().left+
+                  bottomNav.clientWidth/2;
+
+  let nearest=null;
+  let minDistance=Infinity;
+
+  buttons.forEach(btn=>{
+    const rect=btn.getBoundingClientRect();
+    const center=rect.left+rect.width/2;
+    const distance=Math.abs(center-navCenter);
+
+    if(distance<minDistance){
+      minDistance=distance;
+      nearest=btn;
+    }
+  });
+
+  if(nearest && nearest.dataset.section!==currentSection){
+    goToSection(nearest.dataset.section);
+  }
+}
+
+bottomNav.addEventListener("scroll",()=>{
+  if(isProgrammaticScroll)return;
+
+  clearTimeout(navScrollTimer);
+  navScrollTimer=setTimeout(selectNearestCategory,220);
+},{passive:true});
+
+/* Keep click navigation direct */
+bottomNav.querySelectorAll("[data-section]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    goToSection(btn.dataset.section);
+  });
+});
+
+/* Page swipe navigation, outside poster cards and bottom nav */
 let touchStartX=0;
 let touchStartY=0;
 
@@ -705,19 +718,21 @@ document.addEventListener("touchend",event=>{
   const dy=event.changedTouches[0].clientY-touchStartY;
 
   if(Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.3){
-    moveSection(dx<0?1:-1);
+    const sections=["movies","series","anime"];
+    let index=sections.indexOf(currentSection);
+    index=(index+(dx<0?1:-1)+sections.length)%sections.length;
+    goToSection(sections[index]);
   }
   touchStartX=0;
 },{passive:true});
 
 document.addEventListener("keydown",event=>{
-  if(event.key==="Escape"){
-    closeModal();
-    closeLocked();
-  }
+  if(event.key==="Escape")closeModal();
   if(document.activeElement===searchInput)return;
-  if(event.key==="ArrowRight")moveSection(1);
-  if(event.key==="ArrowLeft")moveSection(-1);
+  const sections=["movies","series","anime"];
+  let index=sections.indexOf(currentSection);
+  if(event.key==="ArrowRight" && index<2)goToSection(sections[index+1]);
+  if(event.key==="ArrowLeft" && index>0)goToSection(sections[index-1]);
 });
 
 renderGenres();

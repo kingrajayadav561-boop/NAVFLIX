@@ -2,242 +2,143 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08070c">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08070d">
 <title>NAVFLIX</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
- --red:#ff254b;
- --pink:#ff557d;
- --purple:#8b42ff;
- --glass:rgba(255,255,255,.075);
- --border:rgba(255,255,255,.13);
-}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#ff2852;--purple:#863cff}
 body{
- background:#08070c;color:#fff;font-family:Arial,sans-serif;
- min-height:100vh;overflow-x:hidden;padding-bottom:115px;
+ background:#08070d;color:#fff;font-family:Arial,sans-serif;
+ min-height:100vh;padding-bottom:105px;overflow-x:hidden;
 }
-body:before{
- content:"";position:fixed;inset:0;z-index:-3;
- background:radial-gradient(ellipse at 50% 0%,#251020,#08070c 65%);
+#liquid{
+ position:fixed;inset:0;z-index:-2;overflow:hidden;
+ pointer-events:none;filter:blur(65px);opacity:.65;
 }
-.ambient{
- position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;
- filter:blur(65px);opacity:.62;
-}
-.blob{
- position:absolute;border-radius:50%;mix-blend-mode:screen;
- animation:liquid 15s ease-in-out infinite alternate;
-}
-.blob.one{
- width:260px;height:260px;top:8%;left:-100px;
- background:#e51c53;
-}
-.blob.two{
- width:230px;height:230px;top:42%;right:-100px;
- background:#7228db;animation-delay:-5s;
-}
-.blob.three{
- width:190px;height:190px;bottom:4%;left:25%;
- background:#a21d55;animation-delay:-9s;
-}
-@keyframes liquid{
- 0%{transform:translate(0,0) scale(1);border-radius:50% 45% 55% 40%}
- 35%{transform:translate(65px,40px) scale(1.15);border-radius:40% 60% 45% 55%}
- 70%{transform:translate(-25px,90px) scale(.9);border-radius:60% 40% 55% 45%}
- 100%{transform:translate(45px,-30px) scale(1.12);border-radius:45% 55% 40% 60%}
+.blob{position:absolute;border-radius:50%;animation:flow 13s ease-in-out infinite alternate}
+.b1{width:270px;height:270px;background:#e51b55;top:0;left:-100px}
+.b2{width:250px;height:250px;background:#7128d9;right:-100px;top:35%;animation-delay:-4s}
+.b3{width:200px;height:200px;background:#a51c65;bottom:0;left:25%;animation-delay:-8s}
+@keyframes flow{
+ 0%{transform:translate(0,0) scale(1);border-radius:50%}
+ 50%{transform:translate(60px,55px) scale(1.2);border-radius:40% 60% 55% 45%}
+ 100%{transform:translate(-30px,90px) scale(.9);border-radius:60% 40% 45% 55%}
 }
 header{
- position:sticky;top:0;z-index:10;
+ position:sticky;top:0;z-index:10;padding:18px;
  display:flex;justify-content:space-between;align-items:center;
- padding:20px 18px;
- background:rgba(8,7,12,.55);
- backdrop-filter:blur(22px);
- border-bottom:1px solid rgba(255,255,255,.07);
+ background:#0b0911b8;backdrop-filter:blur(22px);
+ border-bottom:1px solid #ffffff13;
 }
 .logo{font-size:27px;font-weight:950;letter-spacing:1px}
-.logo span{color:var(--red);text-shadow:0 0 18px #ff254b88}
-.online{
- font-size:10px;color:#ddd;padding:8px 12px;
- border:1px solid var(--border);border-radius:30px;
- background:var(--glass);backdrop-filter:blur(15px);
-}
-.search-wrap{padding:15px 17px 20px}
-.search-box{position:relative}
-.search-box span{
- position:absolute;left:15px;top:13px;color:#aaa;font-size:17px;
-}
+.logo span{color:var(--red);text-shadow:0 0 18px #ff285288}
+.online{font-size:10px;color:#ccc;border:1px solid #ffffff25;padding:8px 11px;border-radius:30px}
+.search-wrap{padding:15px 17px}
 #search{
- width:100%;height:46px;padding:0 15px 0 43px;
- border:1px solid var(--border);border-radius:16px;
- background:rgba(255,255,255,.075);color:#fff;
- outline:none;backdrop-filter:blur(20px);font-size:14px;
- transition:.3s;
+ width:100%;padding:14px 16px;border-radius:15px;
+ border:1px solid #ffffff24;background:#ffffff0d;
+ color:white;outline:none;font-size:14px;backdrop-filter:blur(18px);
 }
-#search:focus{
- border-color:#ff456c;box-shadow:0 0 18px #ff254b33;
-}
+#search:focus{border-color:var(--red);box-shadow:0 0 18px #ff285233}
 main{padding:0 17px;max-width:1000px;margin:auto}
 .hero{
- min-height:185px;border-radius:26px;padding:25px;
- position:relative;overflow:hidden;
- background:linear-gradient(125deg,rgba(255,35,75,.26),rgba(113,40,190,.18));
- border:1px solid rgba(255,255,255,.16);
- backdrop-filter:blur(22px);
- box-shadow:inset 0 1px 0 #ffffff22,0 12px 40px #0005;
+ height:205px;position:relative;overflow:hidden;border-radius:23px;
+ border:1px solid #ffffff25;
+ background:linear-gradient(110deg,#42101e,#24102f 65%,#100d18);
+ background-size:cover;background-position:center;
+ display:flex;align-items:flex-end;padding:22px;
+ box-shadow:0 12px 40px #0007;
 }
-.hero:before{
- content:"";position:absolute;width:190px;height:190px;
- border-radius:50%;right:-55px;top:-65px;
- background:linear-gradient(135deg,#ff285a88,#813bff66);
- filter:blur(3px);animation:heroFloat 7s ease-in-out infinite alternate;
+.hero:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#08070deF 0%,#08070d44 75%,#08070d22);
 }
-@keyframes heroFloat{
- to{transform:translate(-35px,45px) scale(1.25);border-radius:40% 60% 50% 45%}
-}
-.hero small{font-size:10px;letter-spacing:4px;color:#ff91a7;font-weight:bold}
-.hero h1{font-size:35px;margin:12px 0 8px;position:relative}
-.hero p{font-size:13px;color:#d1c7d0;position:relative}
-.hero .tag{
- display:inline-block;margin-top:17px;padding:8px 13px;
- border:1px solid #ffffff33;border-radius:30px;
- background:#ffffff12;font-size:10px;color:#fff;
-}
-.section-head{
- display:flex;justify-content:space-between;align-items:center;
- margin:26px 0 15px;
-}
-.section-head h2{font-size:20px}
-.section-head span{font-size:11px;color:#aaa}
-.grid{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:19px 11px;
-}
-.movie{cursor:pointer;min-width:0;animation:appear .45s ease both}
-@keyframes appear{
- from{opacity:0;transform:translateY(13px)}
- to{opacity:1;transform:translateY(0)}
-}
+.hero-content{position:relative;z-index:1}
+.hero small{font-size:10px;letter-spacing:3px;color:#ff9caf}
+.hero h1{font-size:34px;margin:9px 0}
+.hero p{font-size:12px;color:#ddd}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:25px 0 15px}
+.heading h2{font-size:20px}
+.heading span{font-size:11px;color:#aaa}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px 11px}
+.item{min-width:0;cursor:pointer;animation:appear .35s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .poster{
- width:100%;aspect-ratio:2/3;overflow:hidden;
- border-radius:15px;background:#211a25;
- border:1px solid #ffffff20;
- box-shadow:0 8px 20px #0006;
- transition:transform .3s,box-shadow .3s;
+ aspect-ratio:2/3;width:100%;border-radius:13px;overflow:hidden;
+ background:linear-gradient(135deg,#292032,#17121d);
+ border:1px solid #ffffff22;box-shadow:0 7px 20px #0007;
+ transition:transform .25s,box-shadow .25s;
 }
-.movie:active .poster{
- transform:scale(.94);box-shadow:0 0 20px #ff254b66;
-}
+.item:active .poster{transform:scale(.95);box-shadow:0 0 20px #ff285277}
 .poster img{width:100%;height:100%;object-fit:cover;display:block}
-.movie h3{
- font-size:12px;margin-top:8px;line-height:1.4;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.movie p{font-size:10px;color:#aaa;margin-top:4px}
-.loader,.empty{
- grid-column:1/-1;text-align:center;padding:35px 10px;
- color:#bbb;font-size:13px;
-}
-.loader:after{
- content:"";display:block;width:22px;height:22px;
- margin:13px auto;border:2px solid #ffffff30;
- border-top-color:var(--red);border-radius:50%;
- animation:spin .8s linear infinite;
+.item h3{font-size:12px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item p{font-size:10px;color:#aaa;margin-top:4px}
+.state{grid-column:1/-1;text-align:center;padding:35px 10px;color:#bbb;font-size:13px}
+.spinner{
+ width:23px;height:23px;border:2px solid #ffffff30;border-top-color:#ff2852;
+ border-radius:50%;margin:12px auto;animation:spin .8s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
-
-/* Liquid glass bottom navigation */
 .bottom-nav{
- position:fixed;z-index:20;bottom:13px;left:12px;right:12px;
- display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
- padding:10px 9px;
- border:1px solid rgba(255,255,255,.17);
- border-radius:23px;
- background:rgba(28,20,34,.64);
- backdrop-filter:blur(28px) saturate(180%);
+ position:fixed;z-index:20;bottom:12px;left:12px;right:12px;
+ display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;
+ padding:10px;border:1px solid #ffffff25;border-radius:23px;
+ background:#211a2bbd;backdrop-filter:blur(28px) saturate(180%);
  -webkit-backdrop-filter:blur(28px) saturate(180%);
- box-shadow:0 12px 45px #0009,inset 0 1px 0 #ffffff20;
+ box-shadow:0 12px 40px #0009,inset 0 1px 0 #ffffff25;
  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
 }
 .bottom-nav::-webkit-scrollbar{display:none}
-.nav-item{
- flex:0 0 100px;height:49px;
- border:1px solid transparent;border-radius:16px;
- color:#c6bfca;background:rgba(255,255,255,.045);
- font-size:12px;font-weight:bold;white-space:nowrap;
- scroll-snap-align:center;cursor:pointer;
- transition:background .3s,color .3s,box-shadow .3s,transform .3s;
+.nav-btn{
+ flex:0 0 105px;height:49px;border:1px solid #ffffff10;
+ border-radius:15px;background:#ffffff09;color:#ccc;
+ font-size:12px;font-weight:bold;scroll-snap-align:center;
+ cursor:pointer;transition:.3s;
 }
-.nav-item.active{
- color:#fff;
- background:linear-gradient(125deg,#ff2149,#bd2869 55%,#7836d8);
- border-color:#ffffff50;
- box-shadow:0 0 19px #ff285a66,inset 0 1px 0 #ffffff55;
- animation:navPulse 2.8s ease-in-out infinite;
-}
-@keyframes navPulse{
- 0%,100%{box-shadow:0 0 12px #ff285a44,inset 0 1px 0 #ffffff55}
- 50%{box-shadow:0 0 24px #ff285a88,inset 0 1px 0 #ffffff66}
-}
-.nav-item:active{transform:scale(.94)}
-.nav-item.locked{color:#aaa;background:#ffffff08}
-.nav-item.locked.active{
- background:linear-gradient(120deg,#48434f,#292631);
- box-shadow:0 0 15px #ffffff22;
- border-color:#ffffff55;
+.nav-btn.active{
+ color:white;border-color:#ffffff55;
+ background:linear-gradient(120deg,#ff2852,#b52b82,#7737dc);
+ box-shadow:0 0 19px #ff285266,inset 0 1px 0 #ffffff66;
 }
 .modal{
- display:none;position:fixed;inset:0;z-index:40;
- background:#000c;align-items:center;justify-content:center;padding:20px;
- backdrop-filter:blur(9px);
+ display:none;position:fixed;inset:0;z-index:30;
+ background:#000d;backdrop-filter:blur(8px);
+ align-items:center;justify-content:center;padding:20px;
 }
 .modal.show{display:flex}
 .modal-box{
  width:100%;max-width:370px;max-height:85vh;overflow:auto;
- padding:22px;border-radius:23px;position:relative;
- background:rgba(31,25,37,.92);backdrop-filter:blur(25px);
- border:1px solid #ffffff26;box-shadow:0 20px 70px #000b;
- animation:modalIn .25s ease;
-}
-@keyframes modalIn{
- from{opacity:0;transform:translateY(18px) scale(.96)}
- to{opacity:1;transform:translateY(0) scale(1)}
+ padding:20px;border-radius:22px;position:relative;
+ background:#211a2bee;border:1px solid #ffffff30;
+ box-shadow:0 20px 60px #000b;animation:appear .25s ease;
 }
 .close{
- position:absolute;right:13px;top:12px;
- border:1px solid #ffffff22;background:#ffffff15;
- color:#fff;width:30px;height:30px;border-radius:50%;
+ position:absolute;right:12px;top:10px;width:30px;height:30px;
+ border:0;border-radius:50%;background:#ffffff20;color:white;
  font-size:20px;cursor:pointer;
 }
-.modal-box img{
- width:115px;max-height:170px;object-fit:cover;
- float:left;margin:0 15px 12px 0;border-radius:12px;
-}
-.modal-box h2{font-size:20px;margin:8px 0}
+.modal-box img{width:115px;max-height:170px;object-fit:cover;float:left;margin:0 14px 12px 0;border-radius:11px}
+.modal-box h2{font-size:20px;margin:7px 0}
 .modal-box p{font-size:13px;color:#ccc;line-height:1.6}
-.modal-info{clear:both;padding-top:15px}
-.lock-message{text-align:center;padding:22px 5px}
-.lock-message .big-lock{font-size:50px;filter:drop-shadow(0 0 15px #aaa)}
-.lock-message h2{margin:13px 0}
-.lock-message p{color:#bbb;font-size:13px;line-height:1.6}
-footer{text-align:center;color:#777;font-size:10px;padding:35px 10px}
+.modal-info{clear:both;padding-top:14px}
+footer{text-align:center;padding:30px;color:#777;font-size:10px}
 @media(min-width:650px){
  .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
- .bottom-nav{left:50%;right:auto;width:min(520px,calc(100% - 24px));transform:translateX(-50%)}
+ .bottom-nav{left:50%;right:auto;width:min(390px,calc(100% - 24px));transform:translateX(-50%)}
 }
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;scroll-behavior:auto!important}
+ *,*:before,*:after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
-<div class="ambient" aria-hidden="true">
- <div class="blob one"></div>
- <div class="blob two"></div>
- <div class="blob three"></div>
+<div id="liquid">
+ <div class="blob b1"></div>
+ <div class="blob b2"></div>
+ <div class="blob b3"></div>
 </div>
 
 <header>
@@ -246,230 +147,282 @@ footer{text-align:center;color:#777;font-size:10px;padding:35px 10px}
 </header>
 
 <div class="search-wrap">
- <div class="search-box">
-  <span>⌕</span>
-  <input id="search" type="search" placeholder="Search movies, series, anime...">
- </div>
+ <input id="search" type="search" placeholder="⌕  Search movies, series, anime...">
 </div>
 
 <main>
- <section class="hero">
-  <small>YOUR ENTERTAINMENT SPACE</small>
-  <h1>NAVFLIX</h1>
-  <p>Discover something amazing to watch.</p>
-  <div class="tag">✦ Explore your favourites</div>
+ <section class="hero" id="hero">
+  <div class="hero-content">
+   <small>YOUR ENTERTAINMENT SPACE</small>
+   <h1 id="hero-title">NAVFLIX</h1>
+   <p id="hero-subtitle">Discover something amazing to watch.</p>
+  </div>
  </section>
 
- <section>
-  <div class="section-head">
-   <h2 id="section-title">Movies</h2>
-   <span id="result-count"></span>
-  </div>
-  <div class="grid" id="movie-grid">
-   <div class="loader">Loading titles...</div>
-  </div>
-  <div id="message"></div>
- </section>
+ <div class="heading">
+  <h2 id="section-title">Movies</h2>
+  <span id="result-count"></span>
+ </div>
+ <div class="grid" id="grid">
+  <div class="state"><div class="spinner"></div>Loading titles...</div>
+ </div>
 </main>
 
-<footer>NAVFLIX · Your entertainment destination</footer>
+<footer>NAVFLIX · Discover your entertainment</footer>
 
-<nav class="bottom-nav" id="bottomNav" aria-label="Categories">
- <button class="nav-item active" data-category="movies">🎬 Movies</button>
- <button class="nav-item" data-category="series">📺 Series</button>
- <button class="nav-item" data-category="anime">🎌 Anime</button>
- <button class="nav-item locked" data-category="locked">18+ 🔒</button>
+<nav class="bottom-nav" id="bottomNav">
+ <button class="nav-btn active" data-category="movies">🎬 Movies</button>
+ <button class="nav-btn" data-category="series">📺 Series</button>
+ <button class="nav-btn" data-category="anime">🎌 Anime</button>
 </nav>
 
-<div class="modal" id="detailsModal">
+<div class="modal" id="modal">
  <div class="modal-box">
-  <button class="close" id="closeModal">×</button>
-  <div id="modalContent"></div>
+  <button class="close" id="close">×</button>
+  <div id="modal-content"></div>
  </div>
 </div>
 
 <script>
+const BASE="https://v3-cinemeta.strem.io";
 const API={
- movies:"https://api.streamx.qzz.io/catalog/movie/top?skip=0",
- series:"https://api.streamx.qzz.io/catalog/series/top?skip=0",
+ movies:BASE+"/catalog/movie/top.json",
+ series:BASE+"/catalog/series/top.json",
  anime:"https://api.jikan.moe/v4/top/anime?filter=bypopularity&sfw=true&limit=24"
 };
 
-const grid=document.getElementById("movie-grid");
-const title=document.getElementById("section-title");
-const count=document.getElementById("result-count");
+const grid=document.getElementById("grid");
 const search=document.getElementById("search");
 const nav=document.getElementById("bottomNav");
-const modal=document.getElementById("detailsModal");
+const modal=document.getElementById("modal");
+const hero=document.getElementById("hero");
 
-let activeCategory="movies";
-let allData={movies:[],series:[],anime:[],18+:[]};
-let loaded={movies:false,series:false,anime:false,18+:false};
-let loading={};
-let scrollTimer;
-let navMoving=false;
+let active="movies";
+let data={movies:[],series:[],anime:[]};
+let loaded={movies:false,series:false,anime:false};
+let busy={};
+let timer=null;
+let navProgrammatic=false;
+let currentItems=[];
 
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
 function normalize(item,category){
  if(category==="anime"){
   return {
-   title:item.title||"Untitled",
-   image:item.images?.jpg?.large_image_url||item.images?.jpg?.image_url||"",
+   title:item.title||item.title_english||"Anime",
+   poster:item.images?.jpg?.large_image_url||item.images?.jpg?.image_url||"",
+   background:item.images?.jpg?.large_image_url||"",
    description:item.synopsis||"No description available.",
-   year:item.year||"",
-   score:item.score||"",
-   category:"Anime"
+   year:item.year||item.aired?.prop?.from?.year||"",
+   rating:item.score||"",
+   type:"Anime"
   };
  }
  return {
-  title:item.title||item.name||item.original_title||"Untitled",
-  image:item.poster||item.posterUrl||item.image||
-        item.images?.poster?.large||item.cover||"",
-  description:item.description||item.overview||item.synopsis||
-              "No description available.",
-  year:item.year||item.release_year||"",
-  score:item.rating||item.score||"",
-  category:category==="movies"?"Movie":"Series"
+  title:item.name||"Untitled",
+  poster:item.poster||"",
+  background:item.background||item.poster||"",
+  description:item.description||"No description available.",
+  year:item.year||item.releaseInfo||"",
+  rating:item.imdbRating||"",
+  type:category==="movies"?"Movie":"Series"
  };
 }
 
-function getArray(data){
- if(Array.isArray(data))return data;
- return data?.results||data?.data||data?.items||data?.titles||data?.catalog||[];
+async function getItems(category,query=""){
+ let url=API[category];
+
+ if(category==="movies"||category==="series"){
+  if(query){
+   url=BASE+"/catalog/"+(category==="movies"?"movie":"series")+
+       "/top/search="+encodeURIComponent(query)+".json";
+  }
+ }else{
+  url=query
+   ?"https://api.jikan.moe/v4/anime?q="+encodeURIComponent(query)+"&sfw=true&limit=24"
+   :API.anime;
+ }
+
+ const response=await fetch(url);
+ if(!response.ok)throw new Error("API error "+response.status);
+ const json=await response.json();
+
+ if(category==="anime")return (json.data||[]).map(x=>normalize(x,category));
+ return (json.metas||[]).map(x=>normalize(x,category));
 }
 
-async function loadCategory(category){
- if(loaded[category]||loading[category])return;
- loading[category]=true;
-
- if(activeCategory===category)
-  grid.innerHTML='<div class="loader">Loading titles...</div>';
+async function load(category){
+ if(loaded[category]||busy[category])return;
+ busy[category]=true;
+ if(active===category)showLoading();
 
  try{
-  const response=await fetch(API[category]);
-  if(!response.ok)throw new Error("Request failed");
-  const json=await response.json();
-  const items=category==="anime"?(json.data||[]):getArray(json);
-
-  allData[category]=items.map(item=>normalize(item,category))
-    .filter(item=>item.title&&item.image);
+  data[category]=await getItems(category);
   loaded[category]=true;
-
-  if(activeCategory===category)render();
- }catch(error){
-  if(activeCategory===category){
-   grid.innerHTML='<div class="empty">Titles load nahi ho paaye. API unavailable ho sakti hai. Baad mein try karein.</div>';
-  }
+  if(active===category)render();
+ }catch(e){
+  if(active===category)showError();
  }finally{
-  loading[category]=false;
+  busy[category]=false;
  }
+}
+
+function showLoading(){
+ grid.innerHTML='<div class="state"><div class="spinner"></div>Loading artwork...</div>';
+}
+
+function showError(){
+ grid.innerHTML='<div class="state">Content load nahi hua. Internet check karke Refresh karein.</div>';
 }
 
 function render(){
- const query=search.value.trim().toLowerCase();
- const data=allData[activeCategory]||[];
- const filtered=data.filter(item=>item.title.toLowerCase().includes(query));
+ const q=search.value.trim().toLowerCase();
+ currentItems=(data[active]||[]).filter(x=>x.title.toLowerCase().includes(q));
+ document.getElementById("result-count").textContent=currentItems.length+" titles";
 
- count.textContent=filtered.length?filtered.length+" titles":"";
- if(!filtered.length){
-  grid.innerHTML='<div class="empty">No titles found.</div>';
+ if(!currentItems.length){
+  grid.innerHTML='<div class="state">No titles found.</div>';
   return;
  }
 
- grid.innerHTML=filtered.map((item,index)=>`
-  <article class="movie" data-index="${index}">
+ grid.innerHTML=currentItems.map((x,i)=>`
+  <article class="item" data-index="${i}">
    <div class="poster">
-    <img src="${safe(item.image)}" alt="${safe(item.title)}" loading="lazy"
-     onerror="this.style.opacity='.15'">
+    <img src="${safe(x.poster)}" alt="${safe(x.title)}" loading="lazy">
    </div>
-   <h3>${safe(item.title)}</h3>
-   <p>${safe(String(item.year||item.score||item.category))}</p>
+   <h3>${safe(x.title)}</h3>
+   <p>${safe(String(x.year||x.type))}</p>
   </article>
  `).join("");
 
- grid.querySelectorAll(".movie").forEach((card,index)=>{
-  card.addEventListener("click",()=>openDetails(filtered[index]));
+ grid.querySelectorAll(".item").forEach((el,i)=>{
+  const img=el.querySelector("img");
+  img.addEventListener("error",()=>{
+   el.querySelector(".poster").innerHTML=
+    '<div style="height:100%;display:grid;place-items:center;text-align:center;padding:10px;color:#aaa;font-size:12px">Artwork unavailable</div>';
+  },{once:true});
+  el.addEventListener("click",()=>details(currentItems[i]));
  });
+
+ updateHero(currentItems[0]);
 }
 
-function centerActiveButton(){
- const button=nav.querySelector(`[data-category="${activeCategory}"]`);
- if(!button)return;
- const left=button.offsetLeft-(nav.clientWidth-button.offsetWidth)/2;
- navMoving=true;
+function updateHero(item){
+ const hTitle=document.getElementById("hero-title");
+ const sub=document.getElementById("hero-subtitle");
+ if(!item){
+  hero.style.backgroundImage="";
+  hTitle.textContent="NAVFLIX";
+  sub.textContent="Discover something amazing to watch.";
+  return;
+ }
+ hTitle.textContent=item.title;
+ sub.textContent=item.type+(item.year?" · "+item.year:"");
+ if(item.background){
+  hero.style.backgroundImage=
+   `linear-gradient(0deg,#08070df0,#08070d55),url("${item.background.replace(/["\\]/g,"")}"),linear-gradient(120deg,#42101e,#24102f)`;
+ }else{
+  hero.style.backgroundImage="linear-gradient(120deg,#42101e,#24102f)";
+ }
+}
+
+function centerButton(){
+ const b=nav.querySelector(`[data-category="${active}"]`);
+ if(!b)return;
+ const left=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2;
+ navProgrammatic=true;
  nav.scrollTo({left:Math.max(0,left),behavior:"smooth"});
- setTimeout(()=>navMoving=false,500);
+ setTimeout(()=>navProgrammatic=false,500);
 }
 
- activeCategory=category;
- title.textContent=category==="movies"?"Movies":
-                   category==="series"?"Series":"Anime";
-                   category==="adults"?"adults":"18+";
+function selectCategory(category){
+ active=category;
+ document.getElementById("section-title").textContent=
+  category==="movies"?"Movies":category==="series"?"Series":"Anime";
 
- nav.querySelectorAll(".nav-item").forEach(button=>{
-  button.classList.toggle("active",button.dataset.category===category);
- });
-
- centerActiveButton();
+ nav.querySelectorAll(".nav-btn").forEach(b=>
+  b.classList.toggle("active",b.dataset.category===category)
+ );
+ centerButton();
+ search.value="";
  render();
- loadCategory(category);
+ load(category);
 }
 
-function openDetails(item){
- document.getElementById("modalContent").innerHTML=`
-  ${item.image?`<img src="${safe(item.image)}" alt="">`:""}
+function details(item){
+ document.getElementById("modal-content").innerHTML=`
+  ${item.poster?`<img src="${safe(item.poster)}" alt="">`:""}
   <h2>${safe(item.title)}</h2>
-  <p>${safe(item.category)} ${item.year?"· "+safe(item.year):""}</p>
+  <p>${safe(item.type)} ${item.year?"· "+safe(item.year):""}</p>
   <div class="modal-info">
    <p>${safe(item.description)}</p>
-   ${item.score?`<p style="margin-top:10px">Rating: ${safe(item.score)}</p>`:""}
+   ${item.rating?`<p style="margin-top:9px">Rating: ${safe(item.rating)}</p>`:""}
   </div>`;
  modal.classList.add("show");
 }
 
-document.getElementById("closeModal").addEventListener("click",()=>{
- modal.classList.remove("show");
-});
-modal.addEventListener("click",event=>{
- if(event.target===modal)modal.classList.remove("show");
+document.getElementById("close").onclick=()=>modal.classList.remove("show");
+modal.addEventListener("click",e=>{
+ if(e.target===modal)modal.classList.remove("show");
 });
 
-nav.querySelectorAll(".nav-item").forEach(button=>{
- button.addEventListener("click",()=>{
-  setCategory(button.dataset.category);
- });
+nav.querySelectorAll(".nav-btn").forEach(b=>{
+ b.addEventListener("click",()=>selectCategory(b.dataset.category));
 });
 
-// Swipe navigation: nearest category at the centre is selected.
+// Swipe to the category nearest the centre of the navigation bar.
 nav.addEventListener("scroll",()=>{
- if(navMoving)return;
- clearTimeout(scrollTimer);
- scrollTimer=setTimeout(()=>{
-  const navRect=nav.getBoundingClientRect();
-  const center=navRect.left+navRect.width/2;
-  let nearest=null;
-  let best=Infinity;
-
-  nav.querySelectorAll(".nav-item").forEach(button=>{
-   const rect=button.getBoundingClientRect();
-   const distance=Math.abs(center-(rect.left+rect.width/2));
-   if(distance<best){best=distance;nearest=button;}
+ if(navProgrammatic)return;
+ clearTimeout(timer);
+ timer=setTimeout(()=>{
+  const center=nav.getBoundingClientRect().left+nav.clientWidth/2;
+  let nearest=null,best=Infinity;
+  nav.querySelectorAll(".nav-btn").forEach(b=>{
+   const r=b.getBoundingClientRect();
+   const d=Math.abs(center-(r.left+r.width/2));
+   if(d<best){best=d;nearest=b;}
   });
-
-  if(nearest){
-   const category=nearest.dataset.category;
-   if(category!==activeCategory)setCategory(category);
-  }
- },200);
+  if(nearest&&nearest.dataset.category!==active)
+   selectCategory(nearest.dataset.category);
+ },220);
 });
 
-search.addEventListener("input",render);
-setCategory("movies");
+search.addEventListener("input",async()=>{
+ const q=search.value.trim();
+ if(!q){render();return;}
+ try{
+  const results=await getItems(active,q);
+  if(search.value.trim()!==q)return;
+  currentItems=results;
+  document.getElementById("result-count").textContent=results.length+" titles";
+  if(!results.length){
+   grid.innerHTML='<div class="state">No titles found.</div>';
+   updateHero(null);return;
+  }
+  grid.innerHTML=results.map((x,i)=>`
+   <article class="item">
+    <div class="poster"><img src="${safe(x.poster)}" alt="${safe(x.title)}" loading="lazy"></div>
+    <h3>${safe(x.title)}</h3><p>${safe(String(x.year||x.type))}</p>
+   </article>`).join("");
+  grid.querySelectorAll(".item").forEach((el,i)=>{
+   el.addEventListener("click",()=>details(results[i]));
+   el.querySelector("img").addEventListener("error",()=>{
+    el.querySelector(".poster").innerHTML=
+     '<div style="padding:20px;color:#aaa">Artwork unavailable</div>';
+   },{once:true});
+  });
+  updateHero(results[0]);
+ }catch(e){
+  grid.innerHTML='<div class="state">Search abhi available nahi hai. Dobara try karein.</div>';
+ }
+});
+
+selectCategory("movies");
 </script>
 </body>
 </html>

@@ -1,67 +1,67 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08080d">
 <title>NAVFLIX</title>
 <style>
 *{box-sizing:border-box}
-:root{--red:#ff2448;--bg:#08080d;--panel:#171720;--muted:#aaa}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(90px);opacity:.24;z-index:-1;animation:float 10s infinite alternate}
-body:before{background:#e60035;top:10%;left:-130px}
-body:after{background:#5125c9;right:-140px;bottom:5%;animation-delay:2s}
-@keyframes float{to{transform:translate(100px,80px) scale(1.3)}}
-header{padding:20px 17px 12px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#08080de8;backdrop-filter:blur(15px);z-index:5}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:white}
-.logo span{color:var(--red)}
-header button,.smallbtn{border:1px solid #ffffff22;background:#ffffff12;color:white;padding:10px 13px;border-radius:12px}
-.search-wrap{padding:5px 16px 14px}
-.search-wrap input{width:100%;padding:14px 16px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff20;color:white;font-size:15px;outline:none}
-.search-wrap input:focus{border-color:var(--red)}
-.hero{margin:5px 15px 22px;min-height:205px;border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden;background:linear-gradient(90deg,#160810,#551024 55%,#180c25)}
-.hero:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-20px;top:-50px;background:#ff244855;filter:blur(5px)}
-.hero h1{font-size:29px;margin:0 0 8px;position:relative}
-.hero p{color:#ddd;font-size:13px;max-width:250px;line-height:1.5;position:relative}
-.hero button{position:relative;align-self:flex-start;background:var(--red);border:0;color:white;border-radius:12px;padding:12px 19px;font-weight:bold}
-.section-head{display:flex;align-items:center;justify-content:space-between;padding:0 16px;margin:20px 0 12px}
-.section-head h2{font-size:18px;margin:0}
-.section-head small{color:#aaa}
+:root{--red:#ff2448;--bg:#08080d;--panel:#171720}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(90px);opacity:.2;z-index:-1;animation:float 10s infinite alternate}
+body:before{background:#ff174b;top:5%;left:-130px}
+body:after{background:#5828d6;right:-140px;bottom:5%;animation-delay:2s}
+@keyframes float{to{transform:translate(90px,70px) scale(1.3)}}
+header{position:sticky;top:0;z-index:5;background:#08080de8;backdrop-filter:blur(18px);padding:17px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}.logo span{color:var(--red)}
+button,select{cursor:pointer}
+header button,.btn{background:#ffffff12;border:1px solid #ffffff25;color:white;border-radius:12px;padding:11px 14px}
+.search{padding:7px 15px 15px}
+.search input{width:100%;padding:14px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff25;color:white;font-size:15px;outline:none}
+.hero{margin:5px 15px 20px;padding:24px;border-radius:22px;min-height:190px;background:linear-gradient(115deg,#210914,#7b1738,#170d2b);display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:170px;height:170px;right:-40px;top:-45px;border-radius:50%;background:#ff416b66;filter:blur(9px)}
+.hero h1{font-size:30px;margin:0 0 8px;z-index:1}.hero p{font-size:13px;color:#eee;max-width:260px;line-height:1.5;z-index:1}
+.hero button{z-index:1;align-self:flex-start;background:var(--red);border:0;color:white;padding:12px 18px;border-radius:12px;font-weight:bold}
+.toolbar{display:flex;align-items:center;justify-content:space-between;padding:0 16px 13px;gap:10px}
+.toolbar h2{font-size:18px;margin:0}
+select{background:#191922;color:white;border:1px solid #ffffff25;border-radius:10px;padding:9px;max-width:145px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:0 13px 115px}
-.card{min-width:0;cursor:pointer;animation:appear .35s ease}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:13px;background:#222;box-shadow:0 5px 18px #0008;transition:.25s}
-.card:active .poster{transform:scale(.95)}
+.card{min-width:0;cursor:pointer;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#222;border-radius:13px;box-shadow:0 5px 18px #0008;transition:.2s}
+.card:active .poster{transform:scale(.96)}
 .card h3{font-size:12px;line-height:1.35;margin:7px 2px 3px}
 .card p{font-size:10px;color:#aaa;margin:0 2px}
-.empty{padding:35px 15px;text-align:center;color:#aaa;grid-column:1/-1}
-.bottom{position:fixed;bottom:12px;left:12px;right:12px;z-index:10;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:9px;background:#ffffff13;border:1px solid #ffffff25;backdrop-filter:blur(22px);border-radius:20px;box-shadow:0 10px 35px #0009}
+.status{grid-column:1/-1;text-align:center;padding:35px 15px;color:#aaa;line-height:1.6}
+.bottom{position:fixed;bottom:12px;left:12px;right:12px;z-index:8;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:9px;background:#ffffff13;border:1px solid #ffffff25;backdrop-filter:blur(22px);border-radius:20px}
 .bottom::-webkit-scrollbar{display:none}
-.navitem{flex:1;min-width:75px;text-align:center;padding:10px 8px;border-radius:13px;color:#bbb;font-size:12px;white-space:nowrap;cursor:pointer;transition:.25s}
+.navitem{flex:1;min-width:75px;text-align:center;padding:10px 8px;border-radius:13px;color:#bbb;font-size:12px;white-space:nowrap}
+.navitem span{display:block;font-size:18px;margin-bottom:4px}
 .navitem.active{background:linear-gradient(135deg,#ff2448,#a50d43);color:white;box-shadow:0 0 18px #ff244855}
-.navitem span{display:block;font-size:17px;margin-bottom:4px}
-select{background:#191922;color:white;border:1px solid #ffffff22;padding:8px 10px;border-radius:10px;max-width:135px}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:20;align-items:center;justify-content:center;padding:16px}
+.modal{display:none;position:fixed;inset:0;background:#000e;z-index:20;align-items:center;justify-content:center;padding:14px}
 .modal.show{display:flex}
-.modalbox{background:#171720;border:1px solid #ffffff22;border-radius:20px;width:100%;max-width:430px;max-height:90vh;overflow:auto;padding:17px;position:relative}
-.close{position:absolute;right:13px;top:13px;background:#ffffff20;border:0;color:white;border-radius:50%;width:34px;height:34px;font-size:20px}
-.detailposter{width:115px;height:165px;object-fit:cover;border-radius:12px;float:left;margin:0 14px 12px 0}
-.modalbox h2{margin:5px 35px 8px 0}
+.modalbox{background:#171720;border:1px solid #ffffff25;border-radius:20px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:17px;position:relative}
+.close{position:absolute;right:12px;top:12px;background:#ffffff20;color:white;border:0;border-radius:50%;width:35px;height:35px;font-size:21px;z-index:2}
+.detailposter{width:112px;height:165px;object-fit:cover;border-radius:12px;float:left;margin:0 14px 12px 0}
+.modalbox h2{margin:5px 40px 8px 0;font-size:20px}
 .muted{color:#aaa;font-size:13px;line-height:1.5}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;clear:both}
-.primary{background:var(--red)!important;color:white!important;border:0!important}
-.actions button,.player-actions button{padding:12px 14px;border-radius:12px;background:#ffffff13;border:1px solid #ffffff25;color:white}
-.playerbox{width:100%;background:#000;border-radius:14px;overflow:hidden;margin-top:12px}
-video{width:100%;max-height:55vh}
-.player-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.player-actions input{width:100%;color:white;font-size:12px}
-#urlInput{width:100%;padding:12px;background:#ffffff10;border:1px solid #ffffff25;color:white;border-radius:10px;margin-top:10px}
-#fileInput{width:100%;margin-top:12px}
-.notice{font-size:11px;color:#aaa;line-height:1.5;margin-top:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;clear:both}
+.actions button,.player-actions button{padding:11px 13px;border-radius:11px;background:#ffffff13;border:1px solid #ffffff25;color:white}
+.primary{background:var(--red)!important;border:0!important;color:white!important}
+.videoarea{background:#000;border-radius:13px;overflow:hidden;margin-top:12px;position:relative}
+video{width:100%;max-height:55vh;display:block;background:#000}
+.controls{background:#101017;border-radius:13px;padding:13px;margin-top:10px}
+.controlrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;font-size:13px}
+.controlrow input[type=range]{width:58%;accent-color:var(--red)}
+.controlrow select{max-width:120px}
+.player-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.player-actions button{flex:1}
+.smallnote{font-size:11px;color:#999;line-height:1.5;margin-top:12px}
+#subtitles{width:100%;margin-top:10px}
+#fileInput{width:100%;font-size:12px;margin-top:10px;color:#ccc}
 footer{text-align:center;color:#666;font-size:11px;padding:0 15px 110px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));padding-left:25px;padding-right:25px}.hero{min-height:260px;margin-left:25px;margin-right:25px}.search-wrap{padding-left:25px;padding-right:25px}}
+@media(min-width:650px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));padding-left:25px;padding-right:25px}.hero{margin-left:25px;margin-right:25px;min-height:240px}.search{padding-left:25px;padding-right:25px}}
 </style>
 </head>
 <body>
@@ -70,30 +70,30 @@ footer{text-align:center;color:#666;font-size:11px;padding:0 15px 110px}
  <button onclick="showSaved()">♡ My List</button>
 </header>
 
-<div class="search-wrap">
- <input id="search" type="search" placeholder="Search movies, series, anime..." oninput="render()">
+<div class="search">
+ <input id="search" type="search" placeholder="Search movies, series, anime..." onkeydown="if(event.key==='Enter')loadCatalogue()" />
 </div>
 
 <section class="hero">
  <h1>Welcome to NAVFLIX</h1>
- <p>Discover movies, series and anime in one place.</p>
+ <p>Discover free-to-watch films and videos in one place.</p>
  <button onclick="selectCategory('Movies')">Explore Now →</button>
 </section>
 
-<div class="section-head">
+<div class="toolbar">
  <h2 id="heading">Popular Movies</h2>
- <select id="genre" onchange="render()">
-  <option value="All">All Genres</option>
-  <option>Action</option><option>Adventure</option><option>Animation</option>
-  <option>Comedy</option><option>Drama</option><option>Fantasy</option>
-  <option>Horror</option><option>Mystery</option><option>Romance</option>
-  <option>Science Fiction</option><option>Thriller</option>
+ <select id="sort" onchange="loadCatalogue()">
+  <option value="downloads desc">Popular</option>
+  <option value="year desc">Latest year</option>
+  <option value="title asc">A to Z</option>
  </select>
 </div>
 
-<main class="grid" id="catalogue"></main>
+<main class="grid" id="catalogue">
+ <div class="status">NAVFLIX is ready.<br>Choose a category to discover videos.</div>
+</main>
 
-<footer>NAVFLIX • Your entertainment discovery space</footer>
+<footer>Video content hosted by its respective providers • NAVFLIX</footer>
 
 <nav class="bottom" id="bottomNav">
  <div class="navitem active" data-cat="Movies" onclick="selectCategory('Movies')"><span>🎬</span>Movies</div>
@@ -112,152 +112,278 @@ footer{text-align:center;color:#666;font-size:11px;padding:0 15px 110px}
 <div class="modal" id="playerModal" onclick="outsideClose(event,'playerModal')">
  <div class="modalbox">
   <button class="close" onclick="closeModal('playerModal')">×</button>
-  <h2> NAVFLIX Player</h2>
-  <div class="playerbox" id="playerArea">
-   <video id="video" controls playsinline></video>
+  <h2 id="playerTitle">NAVFLIX Player</h2>
+  <div class="videoarea">
+   <video id="video" controls playsinline preload="metadata"></video>
   </div>
-  <input id="fileInput" type="file" accept="video/mp4,video/webm,video/ogg">
-  <input id="urlInput" type="url" placeholder="Paste authorized MP4 / WebM video URL">
-  <div class="player-actions">
-   <button class="primary" onclick="playURL()">Play URL</button>
-   <button onclick="stopVideo()">Stop</button>
-   <button onclick="openYouTube()">Open YouTube</button>
+  <div class="controls">
+   <div class="controlrow">
+    <label>Quality</label>
+    <select id="quality" onchange="changeQuality()"><option value="">Auto / Original</option></select>
+   </div>
+   <div class="controlrow">
+    <label>Volume <b id="volLabel">100%</b></label>
+    <input id="volume" type="range" min="0" max="250" value="100" oninput="setVolume(this.value)">
+   </div>
+   <div class="controlrow">
+    <label>Brightness <b id="brightLabel">100%</b></label>
+    <input id="brightness" type="range" min="30" max="160" value="100" oninput="setBrightness(this.value)">
+   </div>
+   <div class="controlrow">
+    <label>Speed</label>
+    <select id="speed" onchange="video.playbackRate=Number(this.value)">
+     <option value=".5">0.5x</option><option value=".75">0.75x</option>
+     <option value="1" selected>1x</option><option value="1.25">1.25x</option>
+     <option value="1.5">1.5x</option><option value="1.75">1.75x</option><option value="2">2x</option>
+    </select>
+   </div>
+   <div class="player-actions">
+    <button onclick="skip(-10)">↶ 10s</button>
+    <button onclick="skip(10)">10s ↷</button>
+    <button onclick="toggleFullscreen()">⛶ Fullscreen</button>
+   </div>
+   <select id="subtitles" onchange="selectSubtitle()"><option value="">Subtitles: Off</option></select>
   </div>
-  <p class="notice">Use your own video files or video links you have permission to play. Some websites block embedded playback.</p>
+  <p class="smallnote" id="playerNote">Choose a video from the catalogue. Some videos may not support every quality or subtitle option.</p>
  </div>
 </div>
 
 <script>
-const data = [
- {id:1,title:"The Dark Knight",type:"Movies",genre:"Action",year:"2008",poster:"https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",desc:"A superhero faces a dangerous new challenge in Gotham."},
- {id:2,title:"Inception",type:"Movies",genre:"Science Fiction",year:"2010",poster:"https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",desc:"A mind-bending science fiction adventure."},
- {id:3,title:"Interstellar",type:"Movies",genre:"Adventure",year:"2014",poster:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",desc:"An adventure across space and time."},
- {id:4,title:"Spider-Man: Into the Spider-Verse",type:"Movies",genre:"Animation",year:"2018",poster:"https://image.tmdb.org/t/p/w500/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg",desc:"An animated superhero adventure."},
- {id:5,title:"The Martian",type:"Movies",genre:"Science Fiction",year:"2015",poster:"https://image.tmdb.org/t/p/w500/5aGhaIHYuQbqlHWvWYqMCnj40y2.jpg",desc:"A science fiction survival adventure."},
- {id:6,title:"Jumanji",type:"Movies",genre:"Adventure",year:"1995",poster:"https://image.tmdb.org/t/p/w500/vgpXmVaVyUL7GGiDeiK1mKEKzcX.jpg",desc:"A mysterious game brings an adventure to life."},
- {id:7,title:"Wednesday",type:"Series",genre:"Mystery",year:"2022",poster:"https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg",desc:"A mystery series following Wednesday Addams."},
- {id:8,title:"Stranger Things",type:"Series",genre:"Science Fiction",year:"2016",poster:"https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg",desc:"A group of friends uncover strange mysteries."},
- {id:9,title:"Sherlock",type:"Series",genre:"Mystery",year:"2010",poster:"https://image.tmdb.org/t/p/w500/7WTsnHkbA0FaG6R9twfFde0I9hl.jpg",desc:"A modern detective mystery series."},
- {id:10,title:"Avatar: The Last Airbender",type:"Series",genre:"Adventure",year:"2005",poster:"https://image.tmdb.org/t/p/w500/cHFZA8Tlv03nKTGXhLOYOLtqoSm.jpg",desc:"An animated fantasy adventure."},
- {id:11,title:"Demon Slayer",type:"Anime",genre:"Action",year:"2019",poster:"https://image.tmdb.org/t/p/w500/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg",desc:"An anime adventure about courage and family."},
- {id:12,title:"Your Name",type:"Anime",genre:"Romance",year:"2016",poster:"https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6cabigh4G8Mr.jpg",desc:"An animated story of two connected lives."},
- {id:13,title:"Spirited Away",type:"Anime",genre:"Fantasy",year:"2001",poster:"https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",desc:"A magical animated fantasy journey."},
- {id:14,title:"One Punch Man",type:"Anime",genre:"Comedy",year:"2015",poster:"https://image.tmdb.org/t/p/w500/iE3s0lG5QVdEHOEZnoAxjmMtvne.jpg",desc:"A superhero anime with comedy and action."},
- {id:15,title:"A Silent Voice",type:"Anime",genre:"Drama",year:"2016",poster:"https://image.tmdb.org/t/p/w500/tuFaWiqX0TXoWu7DGNcmX3UW7sT.jpg",desc:"An animated drama about friendship and understanding."}
-];
+const API="https://archive.org";
+let category="Movies",results=[],saved=JSON.parse(localStorage.getItem("navflixSaved")||"[]");
+let selected=null,showingSaved=false,currentFiles=[],currentURL="",audioContext=null,gainNode=null,sourceNode=null;
 
-let category="Movies";
-let saved=JSON.parse(localStorage.getItem("navflixSaved")||"[]");
-let selected=null;
-let showingSaved=false;
+const video=document.getElementById("video");
+const root=document.getElementById("catalogue");
 
+function status(message){
+ root.innerHTML="";
+ const d=document.createElement("div");d.className="status";d.textContent=message;root.appendChild(d);
+}
 function selectCategory(cat){
  category=cat;showingSaved=false;
  document.querySelectorAll(".navitem").forEach(n=>n.classList.toggle("active",n.dataset.cat===cat));
- document.getElementById("genre").value="All";
  document.getElementById("heading").textContent="Popular "+cat;
- render();
+ loadCatalogue();
 }
-function render(){
- const q=document.getElementById("search").value.toLowerCase().trim();
- const g=document.getElementById("genre").value;
- let list=data.filter(x=>(showingSaved?saved.includes(x.id):x.type===category)&&
- x.title.toLowerCase().includes(q)&&(g==="All"||x.genre===g));
- document.getElementById("heading").textContent=showingSaved?"My List":"Popular "+category;
- const root=document.getElementById("catalogue");
+function safeText(value){
+ if(Array.isArray(value))return value.join(", ");
+ return String(value||"");
+}
+function licenseAllowed(url){
+ const s=String(url||"").toLowerCase();
+ return s.includes("creativecommons.org/licenses/by/")||
+ s.includes("creativecommons.org/licenses/by-sa/")||
+ s.includes("creativecommons.org/publicdomain/")||
+ s.includes("creativecommons.org/publicdomain/zero/")||
+ s.includes("creativecommons.org/publicdomain/mark/");
+}
+function queryForCategory(){
+ const term=document.getElementById("search").value.trim();
+ let q='mediatype:movies';
+ if(term)q+=' AND "'+term.replace(/["\\]/g,"")+'"';
+ if(category==="Anime"&&!term)q+=' AND (subject:anime OR title:anime OR subject:animation)';
+ if(category==="Series"&&!term)q+=' AND (subject:television OR title:series OR subject:serial)';
+ return q;
+}
+async function loadCatalogue(){
+ showingSaved=false;
+ document.getElementById("heading").textContent="Popular "+category;
+ status("Finding videos...");
+ try{
+  const sort=document.getElementById("sort").value.split(" ");
+  const url=API+"/advancedsearch.php?q="+encodeURIComponent(queryForCategory())+
+  "&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&fl[]=description&fl[]=downloads"+
+  "&rows=50&page=1&output=json&sort[]="+encodeURIComponent(sort[0]+" "+sort[1]);
+  const res=await fetch(url);
+  if(!res.ok)throw new Error("Search service unavailable");
+  const json=await res.json();
+  const docs=json.response?.docs||[];
+  results=docs.filter(x=>licenseAllowed(x.licenseurl));
+  render(results);
+  if(!results.length)status("No matching openly licensed videos found. Try another search or category.");
+ }catch(e){
+  status("Could not load the catalogue. Check your internet connection and try again.");
+ }
+}
+function render(list){
  root.innerHTML="";
- if(!list.length){root.innerHTML='<div class="empty">No titles found. Try another search or category.</div>';return}
+ if(!list.length){status("No videos found.");return}
  list.forEach(item=>{
-  const card=document.createElement("article");
-  card.className="card";
-  const img=document.createElement("img");
-  img.className="poster";img.loading="lazy";img.alt=item.title;
-  img.src=item.poster;
+  const card=document.createElement("article");card.className="card";
+  const img=document.createElement("img");img.className="poster";img.loading="lazy";
+  img.src=API+"/services/img/"+encodeURIComponent(item.identifier);
+  img.alt=item.title||"Video";
   img.onerror=()=>{img.src="https://placehold.co/400x600/171720/ffffff?text=NAVFLIX"};
-  const h=document.createElement("h3");h.textContent=item.title;
-  const p=document.createElement("p");p.textContent=item.year+" • "+item.genre;
-  card.append(img,h,p);card.onclick=()=>details(item.id);
+  const h=document.createElement("h3");h.textContent=item.title||"Untitled";
+  const p=document.createElement("p");p.textContent=(item.year||"Year unknown")+" • Open license";
+  card.append(img,h,p);card.onclick=()=>openDetails(item);
   root.appendChild(card);
  });
 }
-function details(id){
- selected=data.find(x=>x.id===id);
- if(!selected)return;
+async function openDetails(item){
+ selected=item;
  document.getElementById("detailContent").innerHTML="";
- const root=document.getElementById("detailContent");
- const img=document.createElement("img");img.className="detailposter";img.src=selected.poster;img.alt=selected.title;
- const h=document.createElement("h2");h.textContent=selected.title;
- const p=document.createElement("p");p.className="muted";p.textContent=selected.year+" • "+selected.type+" • "+selected.genre;
- const d=document.createElement("p");d.className="muted";d.textContent=selected.desc;
+ document.getElementById("detailModal").classList.add("show");
+ const box=document.getElementById("detailContent");
+ const img=document.createElement("img");img.className="detailposter";
+ img.src=API+"/services/img/"+encodeURIComponent(item.identifier);
+ const h=document.createElement("h2");h.textContent=item.title||"Untitled";
+ const p=document.createElement("p");p.className="muted";
+ p.textContent=(item.year||"Year unknown")+" • Internet Archive";
+ const desc=document.createElement("p");desc.className="muted";
+ desc.textContent="Loading video information...";
  const actions=document.createElement("div");actions.className="actions";
  const save=document.createElement("button");
- save.textContent=saved.includes(id)?"♥ Remove from My List":"♡ Add to My List";
- save.onclick=()=>toggleSave(id);
- const play=document.createElement("button");play.className="primary";play.textContent="▶ Open Player";
- play.onclick=()=>{closeModal("detailModal");openPlayer()};
- actions.append(save,play);root.append(img,h,p,d,actions);
- document.getElementById("detailModal").classList.add("show");
+ save.textContent=saved.includes(item.identifier)?"♥ Remove from My List":"♡ Add to My List";
+ save.onclick=()=>toggleSave(item);
+ const play=document.createElement("button");play.className="primary";
+ play.textContent="▶ Play Video";play.disabled=true;
+ actions.append(save,play);box.append(img,h,p,desc,actions);
+ try{
+  const r=await fetch(API+"/metadata/"+encodeURIComponent(item.identifier));
+  if(!r.ok)throw new Error();
+  const meta=await r.json();
+  const lic=meta.metadata?.licenseurl||item.licenseurl||"";
+  if(!licenseAllowed(lic))throw new Error("License could not be verified.");
+  const files=(meta.files||[]).filter(f=>/\.mp4$/i.test(f.name)&&!f.name.startsWith("__")&&!f.name.includes("_thumb"));
+  currentFiles=files;
+  desc.textContent=safeText(meta.metadata?.description).replace(/<[^>]*>/g," ").slice(0,500)||"Openly licensed video. See the source page for details.";
+  if(files.length){
+   play.disabled=false;
+   play.onclick=()=>startPlayer(item,files);
+  }else{
+   desc.textContent+=" No compatible MP4 file was found for this item.";
+   play.textContent="MP4 unavailable";
+  }
+  const rights=document.createElement("a");
+  rights.href=API+"/details/"+encodeURIComponent(item.identifier);
+  rights.target="_blank";rights.rel="noopener";
+  rights.textContent="View source and license ↗";
+  rights.style.cssText="display:block;color:#ff5570;font-size:12px;margin-top:14px;clear:both";
+  box.append(rights);
+ }catch(e){
+  desc.textContent="Could not verify the video files or license. Please try another title.";
+ }
 }
-function toggleSave(id){
- if(saved.includes(id))saved=saved.filter(x=>x!==id);else saved.push(id);
+function toggleSave(item){
+ const id=item.identifier;
+ saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
  localStorage.setItem("navflixSaved",JSON.stringify(saved));
- if(selected)details(id);
- if(showingSaved)render();
+ if(selected)openDetails(item);
 }
-function showSaved(){
+async function showSaved(){
  showingSaved=true;
  document.querySelectorAll(".navitem").forEach(n=>n.classList.toggle("active",n.dataset.cat==="My List"));
- render();
+ document.getElementById("heading").textContent="My List";
+ const list=[];
+ for(const id of saved){
+  const existing=results.find(x=>x.identifier===id);
+  if(existing){list.push(existing);continue}
+  try{
+   const r=await fetch(API+"/metadata/"+encodeURIComponent(id));
+   const m=await r.json();
+   if(m.metadata?.licenseurl&&licenseAllowed(m.metadata.licenseurl)){
+    list.push({identifier:id,title:m.metadata.title,year:m.metadata.year,licenseurl:m.metadata.licenseurl});
+   }
+  }catch(e){}
+ }
+ render(list);
+ if(!list.length)status("Your saved list is empty.");
 }
-function openPlayer(){
+async function startPlayer(item,files){
+ closeModal("detailModal");
  document.getElementById("playerModal").classList.add("show");
+ document.getElementById("playerTitle").textContent=item.title||"NAVFLIX Player";
+ const quality=document.getElementById("quality");
+ quality.innerHTML='<option value="">Auto / Original</option>';
+ const sorted=[...files].sort((a,b)=>Number(b.size||0)-Number(a.size||0));
+ currentFiles=sorted;
+ sorted.forEach((f,i)=>{
+  const op=document.createElement("option");op.value=String(i);
+  op.textContent=f.name;quality.append(op);
+ });
+ const chosen=sorted.find(f=>/512kb|h\.264|mp4/i.test(f.format||""))||sorted[0];
+ quality.value=String(sorted.indexOf(chosen));
+ await setVideoFile(chosen);
 }
-function closeModal(id){document.getElementById(id).classList.remove("show")}
+async function setVideoFile(file){
+ if(!file)return;
+ const url=API+"/download/"+encodeURIComponent(selected.identifier)+"/"+file.name.split("/").map(encodeURIComponent).join("/");
+ const oldTime=video.currentTime||0;
+ const wasPlaying=!video.paused;
+ currentURL=url;
+ video.src=url;
+ video.style.filter="brightness("+document.getElementById("brightness").value/100+")";
+ video.load();
+ video.addEventListener("loadedmetadata",function once(){
+  video.removeEventListener("loadedmetadata",once);
+  if(oldTime>0&&oldTime<video.duration)video.currentTime=oldTime;
+  if(wasPlaying)video.play().catch(()=>{});
+ });
+}
+function changeQuality(){
+ const i=document.getElementById("quality").value;
+ if(i==="")return;
+ setVideoFile(currentFiles[Number(i)]);
+}
+function setVolume(value){
+ document.getElementById("volLabel").textContent=value+"%";
+ video.volume=Math.min(1,Number(value)/100);
+ if(Number(value)>100){
+  document.getElementById("playerNote").textContent="Your browser's normal video volume is capped at 100%. Higher volume boost requires Web Audio support and may be restricted on some phones.";
+  try{
+   if(!audioContext){
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx)return;
+    audioContext=new Ctx();
+    sourceNode=audioContext.createMediaElementSource(video);
+    gainNode=audioContext.createGain();
+    sourceNode.connect(gainNode);gainNode.connect(audioContext.destination);
+   }
+   audioContext.resume();
+   gainNode.gain.value=Number(value)/100;
+  }catch(e){}
+ }else if(gainNode){gainNode.gain.value=1}
+}
+function setBrightness(value){
+ document.getElementById("brightLabel").textContent=value+"%";
+ video.style.filter="brightness("+Number(value)/100+")";
+}
+function skip(seconds){video.currentTime=Math.max(0,Math.min(video.duration||0,video.currentTime+seconds))}
+function toggleFullscreen(){
+ const el=document.querySelector(".videoarea");
+ if(document.fullscreenElement)document.exitFullscreen?.();
+ else el.requestFullscreen?.();
+}
+function selectSubtitle(){
+ const val=document.getElementById("subtitles").value;
+ [...video.textTracks].forEach(t=>t.mode="disabled");
+ if(val!==""&&video.textTracks[Number(val)])video.textTracks[Number(val)].mode="showing";
+}
+function closeModal(id){document.getElementById(id).classList.remove("show");if(id==="playerModal")video.pause()}
 function outsideClose(e,id){if(e.target.id===id)closeModal(id)}
-function playURL(){
- const url=document.getElementById("urlInput").value.trim();
- if(!url)return alert("Please paste a video URL.");
- try{
-  const parsed=new URL(url);
-  if(parsed.protocol!=="https:"&&parsed.protocol!=="http:")throw new Error();
-  const video=document.getElementById("video");
-  video.src=parsed.href;video.load();
-  video.play().catch(()=>alert("This link may not support direct playback."));
- }catch(e){alert("Please enter a valid http or https video URL.")}
-}
-document.getElementById("fileInput").addEventListener("change",function(){
- const file=this.files&&this.files[0];if(!file)return;
- const video=document.getElementById("video");
- if(video.dataset.objectUrl)URL.revokeObjectURL(video.dataset.objectUrl);
- const objectUrl=URL.createObjectURL(file);
- video.dataset.objectUrl=objectUrl;video.src=objectUrl;video.load();
- video.play().catch(()=>{});
-});
-function stopVideo(){
- const v=document.getElementById("video");v.pause();v.removeAttribute("src");v.load();
-}
-function openYouTube(){
- window.open("https://www.youtube.com/","_blank","noopener");
-}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal("detailModal");closeModal("playerModal")}});
+video.addEventListener("play",()=>{if(audioContext?.state==="suspended")audioContext.resume()});
 
-// Swipe navigation: the item nearest the centre becomes active.
-const nav=document.getElementById("bottomNav");
-let scrollTimer;
+// Horizontal swipe: nearest category becomes active after scrolling.
+const nav=document.getElementById("bottomNav");let scrollTimer;
 nav.addEventListener("scroll",()=>{
  clearTimeout(scrollTimer);
  scrollTimer=setTimeout(()=>{
   const items=[...nav.querySelectorAll(".navitem")];
   const center=nav.getBoundingClientRect().left+nav.clientWidth/2;
   let nearest=null,dist=Infinity;
-  items.forEach(item=>{
-   const r=item.getBoundingClientRect();
-   const d=Math.abs((r.left+r.width/2)-center);
-   if(d<dist){dist=d;nearest=item}
+  items.forEach(el=>{
+   const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-center);
+   if(d<dist){dist=d;nearest=el}
   });
-  if(nearest&&nearest.dataset.cat)selectCategory(nearest.dataset.cat);
- },120);
+  if(nearest&&nearest.dataset.cat&&nearest.dataset.cat!=="My List")selectCategory(nearest.dataset.cat);
+ },180);
 });
-render();
+
+// Initial catalogue
+loadCatalogue();
 </script>
 </body>
 </html>

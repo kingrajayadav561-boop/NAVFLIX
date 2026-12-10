@@ -1,389 +1,307 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08080d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NAVFLIX</title>
 <style>
+:root{--red:#ff1744;--bg:#08080d;--glass:rgba(255,255,255,.09)}
 *{box-sizing:border-box}
-:root{--red:#ff2448;--bg:#08080d;--panel:#171720}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(90px);opacity:.2;z-index:-1;animation:float 10s infinite alternate}
-body:before{background:#ff174b;top:5%;left:-130px}
-body:after{background:#5828d6;right:-140px;bottom:5%;animation-delay:2s}
-@keyframes float{to{transform:translate(90px,70px) scale(1.3)}}
-header{position:sticky;top:0;z-index:5;background:#08080de8;backdrop-filter:blur(18px);padding:17px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}.logo span{color:var(--red)}
-button,select{cursor:pointer}
-header button,.btn{background:#ffffff12;border:1px solid #ffffff25;color:white;border-radius:12px;padding:11px 14px}
-.search{padding:7px 15px 15px}
-.search input{width:100%;padding:14px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff25;color:white;font-size:15px;outline:none}
-.hero{margin:5px 15px 20px;padding:24px;border-radius:22px;min-height:190px;background:linear-gradient(115deg,#210914,#7b1738,#170d2b);display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:170px;height:170px;right:-40px;top:-45px;border-radius:50%;background:#ff416b66;filter:blur(9px)}
-.hero h1{font-size:30px;margin:0 0 8px;z-index:1}.hero p{font-size:13px;color:#eee;max-width:260px;line-height:1.5;z-index:1}
-.hero button{z-index:1;align-self:flex-start;background:var(--red);border:0;color:white;padding:12px 18px;border-radius:12px;font-weight:bold}
-.toolbar{display:flex;align-items:center;justify-content:space-between;padding:0 16px 13px;gap:10px}
-.toolbar h2{font-size:18px;margin:0}
-select{background:#191922;color:white;border:1px solid #ffffff25;border-radius:10px;padding:9px;max-width:145px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:0 13px 115px}
-.card{min-width:0;cursor:pointer;animation:fade .3s ease}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#222;border-radius:13px;box-shadow:0 5px 18px #0008;transition:.2s}
-.card:active .poster{transform:scale(.96)}
-.card h3{font-size:12px;line-height:1.35;margin:7px 2px 3px}
-.card p{font-size:10px;color:#aaa;margin:0 2px}
-.status{grid-column:1/-1;text-align:center;padding:35px 15px;color:#aaa;line-height:1.6}
-.bottom{position:fixed;bottom:12px;left:12px;right:12px;z-index:8;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:9px;background:#ffffff13;border:1px solid #ffffff25;backdrop-filter:blur(22px);border-radius:20px}
-.bottom::-webkit-scrollbar{display:none}
-.navitem{flex:1;min-width:75px;text-align:center;padding:10px 8px;border-radius:13px;color:#bbb;font-size:12px;white-space:nowrap}
-.navitem span{display:block;font-size:18px;margin-bottom:4px}
-.navitem.active{background:linear-gradient(135deg,#ff2448,#a50d43);color:white;box-shadow:0 0 18px #ff244855}
-.modal{display:none;position:fixed;inset:0;background:#000e;z-index:20;align-items:center;justify-content:center;padding:14px}
-.modal.show{display:flex}
-.modalbox{background:#171720;border:1px solid #ffffff25;border-radius:20px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:17px;position:relative}
-.close{position:absolute;right:12px;top:12px;background:#ffffff20;color:white;border:0;border-radius:50%;width:35px;height:35px;font-size:21px;z-index:2}
-.detailposter{width:112px;height:165px;object-fit:cover;border-radius:12px;float:left;margin:0 14px 12px 0}
-.modalbox h2{margin:5px 40px 8px 0;font-size:20px}
-.muted{color:#aaa;font-size:13px;line-height:1.5}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;clear:both}
-.actions button,.player-actions button{padding:11px 13px;border-radius:11px;background:#ffffff13;border:1px solid #ffffff25;color:white}
-.primary{background:var(--red)!important;border:0!important;color:white!important}
-.videoarea{background:#000;border-radius:13px;overflow:hidden;margin-top:12px;position:relative}
-video{width:100%;max-height:55vh;display:block;background:#000}
-.controls{background:#101017;border-radius:13px;padding:13px;margin-top:10px}
-.controlrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;font-size:13px}
-.controlrow input[type=range]{width:58%;accent-color:var(--red)}
-.controlrow select{max-width:120px}
-.player-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.player-actions button{flex:1}
-.smallnote{font-size:11px;color:#999;line-height:1.5;margin-top:12px}
-#subtitles{width:100%;margin-top:10px}
-#fileInput{width:100%;font-size:12px;margin-top:10px;color:#ccc}
-footer{text-align:center;color:#666;font-size:11px;padding:0 15px 110px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));padding-left:25px;padding-right:25px}.hero{margin-left:25px;margin-right:25px;min-height:240px}.search{padding-left:25px;padding-right:25px}}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(90px);opacity:.28;z-index:-1;animation:float 9s infinite alternate}
+body:before{background:#ff1744;top:10%;left:-100px}
+body:after{background:#682cff;bottom:5%;right:-100px;animation-delay:2s}
+@keyframes float{to{transform:translate(100px,80px) scale(1.3)}}
+header{position:sticky;top:0;z-index:5;padding:16px;background:rgba(8,8,13,.82);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:white}
+.logo span{color:var(--red)}
+#search{width:42%;max-width:230px;background:var(--glass);border:1px solid #ffffff25;border-radius:22px;padding:10px 13px;color:white;outline:none}
+.hero{margin:12px;border-radius:22px;min-height:190px;padding:24px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,#09090f,transparent),radial-gradient(circle at 80% 20%,#8b153b,#21102e 45%,#111);box-shadow:0 10px 40px #0008}
+.hero h1{font-size:30px;margin:0 0 8px}
+.hero p{color:#ddd;font-size:13px;max-width:270px}
+button{cursor:pointer}
+.primary{background:var(--red);border:0;border-radius:22px;padding:11px 20px;color:white;font-weight:bold;width:max-content}
+nav{position:sticky;bottom:12px;z-index:8;margin:12px auto;width:calc(100% - 24px);max-width:500px;display:flex;justify-content:space-around;gap:8px;padding:12px;background:rgba(35,30,45,.72);border:1px solid #ffffff22;border-radius:30px;backdrop-filter:blur(22px);box-shadow:0 8px 35px #0009}
+nav button{background:transparent;color:#bbb;border:0;padding:9px 14px;border-radius:22px;white-space:nowrap}
+nav button.active{background:var(--red);color:white;box-shadow:0 0 18px #ff174477}
+nav{overflow-x:auto;justify-content:flex-start}
+nav button{flex:0 0 auto}
+.section{padding:8px 14px 22px}
+.section h2{font-size:19px;margin:10px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.poster{min-width:0;cursor:pointer;transition:.25s}
+.poster:active{transform:scale(.96)}
+.poster img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;background:#211b29;box-shadow:0 6px 20px #0008}
+.poster b{display:block;font-size:12px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.muted{color:#aaa;font-size:12px}
+#status{text-align:center;color:#aaa;padding:20px;font-size:13px}
+.modal{display:none;position:fixed;inset:0;z-index:20;background:#000d;overflow:auto;padding:16px}
+.modal.show{display:block}
+.panel{max-width:700px;margin:5vh auto;background:#17151f;border:1px solid #ffffff22;border-radius:20px;padding:16px}
+.close{float:right;background:#ffffff18;color:white;border:0;border-radius:50%;width:35px;height:35px;font-size:20px}
+.detail img{width:110px;float:left;margin:0 14px 10px 0;border-radius:10px}
+.detail:after{content:"";display:block;clear:both}
+.player{margin-top:18px;background:#050507;border-radius:14px;overflow:hidden}
+#video{display:block;width:100%;max-height:55vh;background:black}
+.controls{padding:12px;background:#17151f}
+.controlrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.controls button,.controls select{background:#ffffff15;color:white;border:1px solid #ffffff22;border-radius:8px;padding:8px}
+.controls select option{background:#17151f;color:white}
+.controls input[type=range]{accent-color:var(--red);min-width:60px;flex:1}
+#seek{width:100%;flex:auto}
+#time{font-size:12px;color:#ccc}
+#brightness{width:90px}
+#quality{max-width:120px}
+#speed{max-width:90px}
+footer{text-align:center;color:#777;font-size:12px;padding:20px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.hero{min-height:260px}}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">NAV<span>FLIX</span></div>
- <button onclick="showSaved()">♡ My List</button>
+ <input id="search" placeholder="Search titles..." autocomplete="off">
 </header>
 
-<div class="search">
- <input id="search" type="search" placeholder="Search movies, series, anime..." onkeydown="if(event.key==='Enter')loadCatalogue()" />
-</div>
-
 <section class="hero">
- <h1>Welcome to NAVFLIX</h1>
- <p>Discover free-to-watch films and videos in one place.</p>
- <button onclick="selectCategory('Movies')">Explore Now →</button>
+ <p>DISCOVER • WATCH • ENJOY</p>
+ <h1>NAVFLIX</h1>
+ <p>Explore movies, series and anime from openly licensed collections.</p>
+ <button class="primary" onclick="loadCategory('movies')">Explore Now</button>
 </section>
 
-<div class="toolbar">
- <h2 id="heading">Popular Movies</h2>
- <select id="sort" onchange="loadCatalogue()">
-  <option value="downloads desc">Popular</option>
-  <option value="year desc">Latest year</option>
-  <option value="title asc">A to Z</option>
- </select>
-</div>
-
-<main class="grid" id="catalogue">
- <div class="status">NAVFLIX is ready.<br>Choose a category to discover videos.</div>
+<main>
+ <section class="section">
+  <h2 id="heading">Popular Movies</h2>
+  <div class="grid" id="grid"></div>
+  <div id="status">Loading titles...</div>
+ </section>
 </main>
 
-<footer>Video content hosted by its respective providers • NAVFLIX</footer>
-
-<nav class="bottom" id="bottomNav">
- <div class="navitem active" data-cat="Movies" onclick="selectCategory('Movies')"><span>🎬</span>Movies</div>
- <div class="navitem" data-cat="Series" onclick="selectCategory('Series')"><span>📺</span>Series</div>
- <div class="navitem" data-cat="Anime" onclick="selectCategory('Anime')"><span>🎌</span>Anime</div>
- <div class="navitem" data-cat="My List" onclick="showSaved()"><span>♡</span>My List</div>
+<nav id="nav">
+ <button class="active" data-cat="movies">Movies</button>
+ <button data-cat="series">Series</button>
+ <button data-cat="anime">Anime</button>
+ <button data-cat="list">My List</button>
 </nav>
 
-<div class="modal" id="detailModal" onclick="outsideClose(event,'detailModal')">
- <div class="modalbox">
-  <button class="close" onclick="closeModal('detailModal')">×</button>
-  <div id="detailContent"></div>
+<div class="modal" id="modal">
+ <div class="panel">
+  <button class="close" onclick="closeModal()">×</button>
+  <div class="detail">
+   <img id="detailImg" alt="">
+   <h2 id="detailTitle"></h2>
+   <p class="muted" id="detailMeta"></p>
+   <p id="detailDesc"></p>
+   <button class="primary" id="saveBtn">＋ My List</button>
+  </div>
+  <div class="player" id="playerBox" style="display:none">
+   <video id="video" playsinline preload="metadata"></video>
+   <div class="controls">
+    <div class="controlrow">
+     <button id="playBtn">▶ Play</button>
+     <span id="time">0:00 / 0:00</span>
+     <button id="fullBtn">⛶ Fullscreen</button>
+    </div>
+    <div class="controlrow">
+     <input id="seek" type="range" min="0" max="1000" value="0">
+    </div>
+    <div class="controlrow">
+     <span class="muted">Volume</span>
+     <input id="volume" type="range" min="0" max="1" step=".05" value="1">
+     <span class="muted">Brightness</span>
+     <input id="brightness" type="range" min=".4" max="1.5" step=".05" value="1">
+    </div>
+    <div class="controlrow">
+     <label class="muted">Quality</label>
+     <select id="quality"></select>
+     <label class="muted">Speed</label>
+     <select id="speed">
+      <option value=".5">0.5x</option><option value=".75">0.75x</option>
+      <option value="1" selected>1x</option><option value="1.25">1.25x</option>
+      <option value="1.5">1.5x</option><option value="2">2x</option>
+     </select>
+    </div>
+    <p class="muted" id="playerMessage">Video playback depends on the source file and browser support.</p>
+   </div>
+  </div>
+  <p class="muted"><a id="sourceLink" href="#" target="_blank" style="color:#ff6684">View source and license details</a></p>
  </div>
 </div>
 
-<div class="modal" id="playerModal" onclick="outsideClose(event,'playerModal')">
- <div class="modalbox">
-  <button class="close" onclick="closeModal('playerModal')">×</button>
-  <h2 id="playerTitle">NAVFLIX Player</h2>
-  <div class="videoarea">
-   <video id="video" controls playsinline preload="metadata"></video>
-  </div>
-  <div class="controls">
-   <div class="controlrow">
-    <label>Quality</label>
-    <select id="quality" onchange="changeQuality()"><option value="">Auto / Original</option></select>
-   </div>
-   <div class="controlrow">
-    <label>Volume <b id="volLabel">100%</b></label>
-    <input id="volume" type="range" min="0" max="250" value="100" oninput="setVolume(this.value)">
-   </div>
-   <div class="controlrow">
-    <label>Brightness <b id="brightLabel">100%</b></label>
-    <input id="brightness" type="range" min="30" max="160" value="100" oninput="setBrightness(this.value)">
-   </div>
-   <div class="controlrow">
-    <label>Speed</label>
-    <select id="speed" onchange="video.playbackRate=Number(this.value)">
-     <option value=".5">0.5x</option><option value=".75">0.75x</option>
-     <option value="1" selected>1x</option><option value="1.25">1.25x</option>
-     <option value="1.5">1.5x</option><option value="1.75">1.75x</option><option value="2">2x</option>
-    </select>
-   </div>
-   <div class="player-actions">
-    <button onclick="skip(-10)">↶ 10s</button>
-    <button onclick="skip(10)">10s ↷</button>
-    <button onclick="toggleFullscreen()">⛶ Fullscreen</button>
-   </div>
-   <select id="subtitles" onchange="selectSubtitle()"><option value="">Subtitles: Off</option></select>
-  </div>
-  <p class="smallnote" id="playerNote">Choose a video from the catalogue. Some videos may not support every quality or subtitle option.</p>
- </div>
-</div>
+<footer>NAVFLIX • Openly licensed collections</footer>
 
 <script>
-const API="https://archive.org";
-let category="Movies",results=[],saved=JSON.parse(localStorage.getItem("navflixSaved")||"[]");
-let selected=null,showingSaved=false,currentFiles=[],currentURL="",audioContext=null,gainNode=null,sourceNode=null;
-
+const API="https://archive.org/advancedsearch.php";
+const META="https://archive.org/metadata/";
+let category="movies",allItems=[],activeItem=null,videoFiles=[],myList=JSON.parse(localStorage.getItem("navflix-list")||"[]");
+const grid=document.getElementById("grid"),statusBox=document.getElementById("status");
 const video=document.getElementById("video");
-const root=document.getElementById("catalogue");
 
-function status(message){
- root.innerHTML="";
- const d=document.createElement("div");d.className="status";d.textContent=message;root.appendChild(d);
+function safeText(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function imageUrl(id){return `https://archive.org/services/img/${encodeURIComponent(id)}`;}
+function setActive(cat){
+ category=cat;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.cat===cat));
+ document.getElementById("heading").textContent=cat==="list"?"My List":cat[0].toUpperCase()+cat.slice(1);
 }
-function selectCategory(cat){
- category=cat;showingSaved=false;
- document.querySelectorAll(".navitem").forEach(n=>n.classList.toggle("active",n.dataset.cat===cat));
- document.getElementById("heading").textContent="Popular "+cat;
- loadCatalogue();
-}
-function safeText(value){
- if(Array.isArray(value))return value.join(", ");
- return String(value||"");
-}
-function licenseAllowed(url){
- const s=String(url||"").toLowerCase();
- return s.includes("creativecommons.org/licenses/by/")||
- s.includes("creativecommons.org/licenses/by-sa/")||
- s.includes("creativecommons.org/publicdomain/")||
- s.includes("creativecommons.org/publicdomain/zero/")||
- s.includes("creativecommons.org/publicdomain/mark/");
-}
-function queryForCategory(){
- const term=document.getElementById("search").value.trim();
- let q='mediatype:movies';
- if(term)q+=' AND "'+term.replace(/["\\]/g,"")+'"';
- if(category==="Anime"&&!term)q+=' AND (subject:anime OR title:anime OR subject:animation)';
- if(category==="Series"&&!term)q+=' AND (subject:television OR title:series OR subject:serial)';
- return q;
-}
-async function loadCatalogue(){
- showingSaved=false;
- document.getElementById("heading").textContent="Popular "+category;
- status("Finding videos...");
+async function loadCategory(cat){
+ setActive(cat);
+ grid.innerHTML="";
+ if(cat==="list"){renderList();return;}
+ statusBox.textContent="Loading...";
+ const terms={
+  movies:'mediatype:movies AND (subject:movie OR subject:film)',
+  series:'mediatype:movies AND (subject:television OR subject:series)',
+  anime:'mediatype:movies AND (subject:anime OR subject:animation)'
+ };
  try{
-  const sort=document.getElementById("sort").value.split(" ");
-  const url=API+"/advancedsearch.php?q="+encodeURIComponent(queryForCategory())+
-  "&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl&fl[]=description&fl[]=downloads"+
-  "&rows=50&page=1&output=json&sort[]="+encodeURIComponent(sort[0]+" "+sort[1]);
-  const res=await fetch(url);
-  if(!res.ok)throw new Error("Search service unavailable");
-  const json=await res.json();
-  const docs=json.response?.docs||[];
-  results=docs.filter(x=>licenseAllowed(x.licenseurl));
-  render(results);
-  if(!results.length)status("No matching openly licensed videos found. Try another search or category.");
- }catch(e){
-  status("Could not load the catalogue. Check your internet connection and try again.");
- }
+  const url=API+"?q="+encodeURIComponent(terms[cat])+"&fl[]=identifier,title,description,year,licenseurl,mediatype&rows=36&page=1&output=json";
+  const res=await fetch(url),data=await res.json();
+  const docs=data.response.docs||[];
+  allItems=docs.filter(x=>x.identifier && isOpenLicense(x.licenseurl));
+  renderItems(allItems);
+ }catch(e){statusBox.textContent="Could not load titles. Please try again.";}
 }
-function render(list){
- root.innerHTML="";
- if(!list.length){status("No videos found.");return}
- list.forEach(item=>{
-  const card=document.createElement("article");card.className="card";
-  const img=document.createElement("img");img.className="poster";img.loading="lazy";
-  img.src=API+"/services/img/"+encodeURIComponent(item.identifier);
-  img.alt=item.title||"Video";
-  img.onerror=()=>{img.src="https://placehold.co/400x600/171720/ffffff?text=NAVFLIX"};
-  const h=document.createElement("h3");h.textContent=item.title||"Untitled";
-  const p=document.createElement("p");p.textContent=(item.year||"Year unknown")+" • Open license";
-  card.append(img,h,p);card.onclick=()=>openDetails(item);
-  root.appendChild(card);
+function isOpenLicense(url=""){
+ const u=String(url).toLowerCase();
+ return u.includes("creativecommons.org/licenses/by/")||
+        u.includes("creativecommons.org/licenses/by-sa/")||
+        u.includes("creativecommons.org/publicdomain/");
+}
+function renderItems(items){
+ grid.innerHTML="";
+ if(!items.length){statusBox.textContent="No matching openly licensed titles found.";return;}
+ statusBox.textContent="";
+ items.forEach(item=>{
+  const card=document.createElement("div");card.className="poster";
+  const img=document.createElement("img");img.loading="lazy";img.src=imageUrl(item.identifier);img.alt=item.title||"Poster";
+  const title=document.createElement("b");title.textContent=item.title||item.identifier;
+  card.append(img,title);card.onclick=()=>openDetails(item);grid.append(card);
  });
+}
+function renderList(){
+ const saved=myList.map(id=>allItems.find(x=>x.identifier===id)).filter(Boolean);
+ renderItems(saved);
+ if(!saved.length)statusBox.textContent="Your list is empty. Add titles from their details.";
 }
 async function openDetails(item){
- selected=item;
- document.getElementById("detailContent").innerHTML="";
- document.getElementById("detailModal").classList.add("show");
- const box=document.getElementById("detailContent");
- const img=document.createElement("img");img.className="detailposter";
- img.src=API+"/services/img/"+encodeURIComponent(item.identifier);
- const h=document.createElement("h2");h.textContent=item.title||"Untitled";
- const p=document.createElement("p");p.className="muted";
- p.textContent=(item.year||"Year unknown")+" • Internet Archive";
- const desc=document.createElement("p");desc.className="muted";
- desc.textContent="Loading video information...";
- const actions=document.createElement("div");actions.className="actions";
- const save=document.createElement("button");
- save.textContent=saved.includes(item.identifier)?"♥ Remove from My List":"♡ Add to My List";
- save.onclick=()=>toggleSave(item);
- const play=document.createElement("button");play.className="primary";
- play.textContent="▶ Play Video";play.disabled=true;
- actions.append(save,play);box.append(img,h,p,desc,actions);
+ activeItem=item;
+ document.getElementById("modal").classList.add("show");
+ document.getElementById("detailTitle").textContent=item.title||item.identifier;
+ document.getElementById("detailImg").src=imageUrl(item.identifier);
+ document.getElementById("detailMeta").textContent=(item.year||"Year unavailable")+" • Internet Archive";
+ document.getElementById("detailDesc").textContent=String(item.description||"No description available.").slice(0,900);
+ document.getElementById("sourceLink").href="https://archive.org/details/"+encodeURIComponent(item.identifier);
+ updateSaveButton();
+ document.getElementById("playerBox").style.display="block";
+ document.getElementById("playerMessage").textContent="Finding available video files...";
+ await loadVideoFiles(item.identifier);
+}
+function updateSaveButton(){
+ const saved=myList.includes(activeItem.identifier);
+ document.getElementById("saveBtn").textContent=saved?"✓ Added to My List":"＋ My List";
+}
+document.getElementById("saveBtn").onclick=()=>{
+ if(!activeItem)return;
+ const id=activeItem.identifier;
+ myList=myList.includes(id)?myList.filter(x=>x!==id):[...myList,id];
+ localStorage.setItem("navflix-list",JSON.stringify(myList));updateSaveButton();
+};
+function closeModal(){
+ document.getElementById("modal").classList.remove("show");
+ video.pause();video.removeAttribute("src");video.load();
+ document.getElementById("playerBox").style.display="none";
+}
+function qualityFromFile(f){
+ const name=(f.name||"").toLowerCase();
+ const h=Number(f.height)||0;
+ const w=Number(f.width)||0;
+ const text=name+" "+h+" "+w;
+ if(/2160p|4k|uhd/.test(text)||h>=2160||w>=3840)return "4K";
+ if(/1080p/.test(text)||h>=1080||w>=1920)return "1080p";
+ if(/720p/.test(text)||h>=720||w>=1280)return "720p";
+ if(/480p/.test(text)||h>=480||w>=854)return "480p";
+ if(/360p/.test(text)||h>=360||w>=640)return "360p";
+ return "Original";
+}
+function fileUrl(identifier,name){
+ return "https://archive.org/download/"+encodeURIComponent(identifier)+"/"+
+ name.split("/").map(encodeURIComponent).join("/");
+}
+async function loadVideoFiles(identifier){
+ video.pause();video.removeAttribute("src");video.load();
+ const select=document.getElementById("quality");select.innerHTML="";
  try{
-  const r=await fetch(API+"/metadata/"+encodeURIComponent(item.identifier));
-  if(!r.ok)throw new Error();
-  const meta=await r.json();
-  const lic=meta.metadata?.licenseurl||item.licenseurl||"";
-  if(!licenseAllowed(lic))throw new Error("License could not be verified.");
-  const files=(meta.files||[]).filter(f=>/\.mp4$/i.test(f.name)&&!f.name.startsWith("__")&&!f.name.includes("_thumb"));
-  currentFiles=files;
-  desc.textContent=safeText(meta.metadata?.description).replace(/<[^>]*>/g," ").slice(0,500)||"Openly licensed video. See the source page for details.";
-  if(files.length){
-   play.disabled=false;
-   play.onclick=()=>startPlayer(item,files);
-  }else{
-   desc.textContent+=" No compatible MP4 file was found for this item.";
-   play.textContent="MP4 unavailable";
-  }
-  const rights=document.createElement("a");
-  rights.href=API+"/details/"+encodeURIComponent(item.identifier);
-  rights.target="_blank";rights.rel="noopener";
-  rights.textContent="View source and license ↗";
-  rights.style.cssText="display:block;color:#ff5570;font-size:12px;margin-top:14px;clear:both";
-  box.append(rights);
- }catch(e){
-  desc.textContent="Could not verify the video files or license. Please try another title.";
- }
-}
-function toggleSave(item){
- const id=item.identifier;
- saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
- localStorage.setItem("navflixSaved",JSON.stringify(saved));
- if(selected)openDetails(item);
-}
-async function showSaved(){
- showingSaved=true;
- document.querySelectorAll(".navitem").forEach(n=>n.classList.toggle("active",n.dataset.cat==="My List"));
- document.getElementById("heading").textContent="My List";
- const list=[];
- for(const id of saved){
-  const existing=results.find(x=>x.identifier===id);
-  if(existing){list.push(existing);continue}
-  try{
-   const r=await fetch(API+"/metadata/"+encodeURIComponent(id));
-   const m=await r.json();
-   if(m.metadata?.licenseurl&&licenseAllowed(m.metadata.licenseurl)){
-    list.push({identifier:id,title:m.metadata.title,year:m.metadata.year,licenseurl:m.metadata.licenseurl});
-   }
-  }catch(e){}
- }
- render(list);
- if(!list.length)status("Your saved list is empty.");
-}
-async function startPlayer(item,files){
- closeModal("detailModal");
- document.getElementById("playerModal").classList.add("show");
- document.getElementById("playerTitle").textContent=item.title||"NAVFLIX Player";
- const quality=document.getElementById("quality");
- quality.innerHTML='<option value="">Auto / Original</option>';
- const sorted=[...files].sort((a,b)=>Number(b.size||0)-Number(a.size||0));
- currentFiles=sorted;
- sorted.forEach((f,i)=>{
-  const op=document.createElement("option");op.value=String(i);
-  op.textContent=f.name;quality.append(op);
- });
- const chosen=sorted.find(f=>/512kb|h\.264|mp4/i.test(f.format||""))||sorted[0];
- quality.value=String(sorted.indexOf(chosen));
- await setVideoFile(chosen);
-}
-async function setVideoFile(file){
- if(!file)return;
- const url=API+"/download/"+encodeURIComponent(selected.identifier)+"/"+file.name.split("/").map(encodeURIComponent).join("/");
- const oldTime=video.currentTime||0;
- const wasPlaying=!video.paused;
- currentURL=url;
- video.src=url;
- video.style.filter="brightness("+document.getElementById("brightness").value/100+")";
- video.load();
- video.addEventListener("loadedmetadata",function once(){
-  video.removeEventListener("loadedmetadata",once);
-  if(oldTime>0&&oldTime<video.duration)video.currentTime=oldTime;
-  if(wasPlaying)video.play().catch(()=>{});
- });
-}
-function changeQuality(){
- const i=document.getElementById("quality").value;
- if(i==="")return;
- setVideoFile(currentFiles[Number(i)]);
-}
-function setVolume(value){
- document.getElementById("volLabel").textContent=value+"%";
- video.volume=Math.min(1,Number(value)/100);
- if(Number(value)>100){
-  document.getElementById("playerNote").textContent="Your browser's normal video volume is capped at 100%. Higher volume boost requires Web Audio support and may be restricted on some phones.";
-  try{
-   if(!audioContext){
-    const Ctx=window.AudioContext||window.webkitAudioContext;
-    if(!Ctx)return;
-    audioContext=new Ctx();
-    sourceNode=audioContext.createMediaElementSource(video);
-    gainNode=audioContext.createGain();
-    sourceNode.connect(gainNode);gainNode.connect(audioContext.destination);
-   }
-   audioContext.resume();
-   gainNode.gain.value=Number(value)/100;
-  }catch(e){}
- }else if(gainNode){gainNode.gain.value=1}
-}
-function setBrightness(value){
- document.getElementById("brightLabel").textContent=value+"%";
- video.style.filter="brightness("+Number(value)/100+")";
-}
-function skip(seconds){video.currentTime=Math.max(0,Math.min(video.duration||0,video.currentTime+seconds))}
-function toggleFullscreen(){
- const el=document.querySelector(".videoarea");
- if(document.fullscreenElement)document.exitFullscreen?.();
- else el.requestFullscreen?.();
-}
-function selectSubtitle(){
- const val=document.getElementById("subtitles").value;
- [...video.textTracks].forEach(t=>t.mode="disabled");
- if(val!==""&&video.textTracks[Number(val)])video.textTracks[Number(val)].mode="showing";
-}
-function closeModal(id){document.getElementById(id).classList.remove("show");if(id==="playerModal")video.pause()}
-function outsideClose(e,id){if(e.target.id===id)closeModal(id)}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal("detailModal");closeModal("playerModal")}});
-video.addEventListener("play",()=>{if(audioContext?.state==="suspended")audioContext.resume()});
-
-// Horizontal swipe: nearest category becomes active after scrolling.
-const nav=document.getElementById("bottomNav");let scrollTimer;
-nav.addEventListener("scroll",()=>{
- clearTimeout(scrollTimer);
- scrollTimer=setTimeout(()=>{
-  const items=[...nav.querySelectorAll(".navitem")];
-  const center=nav.getBoundingClientRect().left+nav.clientWidth/2;
-  let nearest=null,dist=Infinity;
-  items.forEach(el=>{
-   const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-center);
-   if(d<dist){dist=d;nearest=el}
+  const res=await fetch("https://archive.org/metadata/"+encodeURIComponent(identifier));
+  const data=await res.json();
+  const files=(data.files||[]).filter(f=>{
+   const n=(f.name||"").toLowerCase();
+   return /\.(mp4|webm|ogv|ogg|m4v)$/.test(n)&&!f.private;
   });
-  if(nearest&&nearest.dataset.cat&&nearest.dataset.cat!=="My List")selectCategory(nearest.dataset.cat);
- },180);
-});
-
-// Initial catalogue
-loadCatalogue();
+  if(!files.length){
+   document.getElementById("playerMessage").textContent="No browser-compatible video file found for this item.";
+   return;
+  }
+  videoFiles=files.map(f=>({file:f,url:fileUrl(identifier,f.name),quality:qualityFromFile(f)}));
+  const groups={};
+  videoFiles.forEach(v=>{
+   const q=v.quality;
+   if(!groups[q] || Number(v.file.height||0)>Number(groups[q].file.height||0))groups[q]=v;
+  });
+  const order=["4K","1080p","720p","480p","360p","Original"];
+  const options=order.filter(q=>groups[q]).map(q=>groups[q]);
+  options.forEach((v,i)=>{
+   const opt=document.createElement("option");opt.value=v.url;
+   opt.textContent=v.quality==="Original"?"Original":v.quality;
+   select.append(opt);
+  });
+  if(!options.length)return;
+  select.value=options[0].url;
+  video.src=options[0].url;video.load();
+  document.getElementById("playerMessage").textContent=
+   options.length>1?"Available source qualities are listed above.":"Only one video version is available; showing Original.";
+ }catch(e){
+  document.getElementById("playerMessage").textContent="Could not read video metadata.";
+ }
+}
+document.getElementById("quality").onchange=e=>{
+ const wasPlaying=!video.paused,position=video.currentTime;
+ video.src=e.target.value;video.load();
+ video.addEventListener("loadedmetadata",function restore(){
+  video.currentTime=Math.min(position,video.duration||position);
+  if(wasPlaying)video.play().catch(()=>{});
+ },{once:true});
+};
+const playBtn=document.getElementById("playBtn");
+playBtn.onclick=()=>{if(video.paused)video.play().catch(()=>{});else video.pause();};
+video.onplay=()=>playBtn.textContent="Ⅱ Pause";
+video.onpause=()=>playBtn.textContent="▶ Play";
+video.ontimeupdate=()=>{
+ if(!video.duration)return;
+ document.getElementById("seek").value=video.currentTime/video.duration*1000;
+ document.getElementById("time").textContent=formatTime(video.currentTime)+" / "+formatTime(video.duration);
+};
+function formatTime(t){if(!isFinite(t))return"0:00";return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");}
+document.getElementById("seek").oninput=e=>{
+ if(video.duration)video.currentTime=(Number(e.target.value)/1000)*video.duration;
+};
+document.getElementById("volume").oninput=e=>video.volume=Number(e.target.value);
+document.getElementById("brightness").oninput=e=>video.style.filter=`brightness(${e.target.value})`;
+document.getElementById("speed").onchange=e=>video.playbackRate=Number(e.target.value);
+document.getElementById("fullBtn").onclick=()=>{
+ const box=document.getElementById("playerBox");
+ if(document.fullscreenElement)document.exitFullscreen?.();
+ else box.requestFullscreen?.();
+};
+document.getElementById("search").oninput=e=>{
+ const q=e.target.value.toLowerCase().trim();
+ if(!q){renderItems(allItems);return;}
+ renderItems(allItems.filter(x=>(x.title||"").toLowerCase().includes(q)));
+};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>loadCategory(b.dataset.cat));
+loadCategory("movies");
 </script>
 </body>
 </html>

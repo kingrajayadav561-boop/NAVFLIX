@@ -4,634 +4,260 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09090d">
+<meta name="theme-color" content="#08080d">
 <title>NAVFLIX</title>
-
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--red:#ff2348;--bg:#09090d}
-body{
- background:var(--bg);color:#fff;font-family:Arial,sans-serif;
- min-height:100vh;overflow-x:hidden;padding-bottom:105px
-}
-body:before,body:after{
- content:"";position:fixed;width:270px;height:270px;
- border-radius:50%;filter:blur(90px);opacity:.24;
- z-index:-1;pointer-events:none;animation:liquid 10s infinite alternate
-}
-body:before{background:#ff1744;top:5%;left:-110px}
-body:after{background:#6425ff;right:-110px;bottom:5%;animation-delay:2s}
-@keyframes liquid{to{transform:translate(100px,120px) scale(1.4)}}
-header{
- display:flex;justify-content:space-between;align-items:center;
- padding:22px 18px 15px
-}
-.logo{font-size:29px;font-weight:900;letter-spacing:1px}
+*{box-sizing:border-box}
+:root{--red:#ff2448;--bg:#08080d;--panel:#171720;--muted:#aaa}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(90px);opacity:.24;z-index:-1;animation:float 10s infinite alternate}
+body:before{background:#e60035;top:10%;left:-130px}
+body:after{background:#5125c9;right:-140px;bottom:5%;animation-delay:2s}
+@keyframes float{to{transform:translate(100px,80px) scale(1.3)}}
+header{padding:20px 17px 12px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#08080de8;backdrop-filter:blur(15px);z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:white}
 .logo span{color:var(--red)}
-.tagline{font-size:9px;color:#888;letter-spacing:3px;margin-top:4px}
-.live{color:#ff526c;font-size:11px;font-weight:bold}
-.search-wrap{padding:8px 16px 18px}
-.search,.genre-select,.url-input{
- width:100%;padding:14px 16px;border:1px solid #ffffff20;
- border-radius:14px;background:#ffffff0c;color:white;
- outline:none;font-size:14px
-}
-.search:focus,.genre-select:focus,.url-input:focus{border-color:var(--red)}
-.hero{
- margin:0 15px 20px;height:205px;border-radius:22px;
- overflow:hidden;position:relative;background:#21101a;
- border:1px solid #ffffff20
-}
-.hero img{width:100%;height:100%;object-fit:cover;opacity:.65}
-.hero:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,#08080d 0%,transparent 90%)
-}
-.hero-content{position:absolute;z-index:2;bottom:17px;left:17px}
-.hero-label{font-size:10px;color:#ff758b;letter-spacing:3px;font-weight:bold}
-.hero h2{font-size:25px;margin:6px 0}
-.hero p{font-size:12px;color:#ddd}
-.section-heading{
- display:flex;justify-content:space-between;align-items:center;
- padding:15px 17px 12px
-}
-.section-title{font-size:19px;font-weight:800}
-.section-subtitle{font-size:10px;color:#888}
-.genre-wrap{padding:0 15px 15px}
-.genre-select{appearance:auto}
-.genre-select option{background:#17171e;color:white}
-.grid{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:18px 11px;padding:0 13px
-}
-.card{min-width:0;position:relative;cursor:pointer;animation:appear .4s ease}
+header button,.smallbtn{border:1px solid #ffffff22;background:#ffffff12;color:white;padding:10px 13px;border-radius:12px}
+.search-wrap{padding:5px 16px 14px}
+.search-wrap input{width:100%;padding:14px 16px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff20;color:white;font-size:15px;outline:none}
+.search-wrap input:focus{border-color:var(--red)}
+.hero{margin:5px 15px 22px;min-height:205px;border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden;background:linear-gradient(90deg,#160810,#551024 55%,#180c25)}
+.hero:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-20px;top:-50px;background:#ff244855;filter:blur(5px)}
+.hero h1{font-size:29px;margin:0 0 8px;position:relative}
+.hero p{color:#ddd;font-size:13px;max-width:250px;line-height:1.5;position:relative}
+.hero button{position:relative;align-self:flex-start;background:var(--red);border:0;color:white;border-radius:12px;padding:12px 19px;font-weight:bold}
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:0 16px;margin:20px 0 12px}
+.section-head h2{font-size:18px;margin:0}
+.section-head small{color:#aaa}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:0 13px 115px}
+.card{min-width:0;cursor:pointer;animation:appear .35s ease}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.poster{
- width:100%;aspect-ratio:2/3;object-fit:cover;
- border-radius:13px;background:#24242b;
- box-shadow:0 5px 18px #0008;transition:.25s
-}
+.poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:13px;background:#222;box-shadow:0 5px 18px #0008;transition:.25s}
 .card:active .poster{transform:scale(.95)}
-.card h3{
- font-size:12px;margin-top:8px;line-height:1.35;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis
-}
-.rating{font-size:10px;color:#ffb84a;margin-top:5px}
-.save-btn{
- position:absolute;top:7px;right:7px;width:32px;height:32px;
- border:0;border-radius:50%;background:#000c;color:white;
- font-size:19px;cursor:pointer;z-index:3
-}
-.save-btn.saved{color:#ff2348;background:#ffffffed}
-.state{
- text-align:center;color:#aaa;padding:35px 15px;
- grid-column:1/-1;font-size:13px;line-height:1.7
-}
-.spinner{
- width:28px;height:28px;border:3px solid #ffffff25;
- border-top-color:var(--red);border-radius:50%;
- animation:spin .7s linear infinite;margin:0 auto 12px
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.bottom-nav{
- position:fixed;bottom:15px;left:12px;right:12px;z-index:20;
- display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
- padding:10px;background:#191920df;border:1px solid #ffffff20;
- border-radius:20px;backdrop-filter:blur(22px);
- box-shadow:0 10px 40px #0009;scroll-snap-type:x mandatory
-}
-.bottom-nav::-webkit-scrollbar{display:none}
-.nav-btn{
- flex:1 0 82px;scroll-snap-align:center;border:0;
- background:transparent;color:#aaa;padding:12px 8px;
- border-radius:13px;font-size:12px;font-weight:bold;
- white-space:nowrap;transition:.25s
-}
-.nav-btn.active{
- background:linear-gradient(135deg,#ff2348,#a80c36);
- color:white;box-shadow:0 0 20px #ff234855
-}
-.footer{text-align:center;color:#666;font-size:10px;padding:30px 10px}
-
-/* Details */
-.overlay{
- display:none;position:fixed;inset:0;z-index:50;
- background:#000d;backdrop-filter:blur(10px);
- align-items:center;justify-content:center;padding:15px
-}
-.overlay.show{display:flex}
-.panel{
- width:100%;max-width:440px;max-height:90vh;overflow:auto;
- background:#17171e;border:1px solid #ffffff22;
- border-radius:22px;position:relative;padding-bottom:18px
-}
-.close{
- position:absolute;right:12px;top:12px;width:35px;height:35px;
- border:0;border-radius:50%;background:#000c;color:white;
- font-size:22px;z-index:5
-}
-.modal-img{width:100%;height:220px;object-fit:cover;background:#222}
-.modal-content{padding:17px}
-.modal-content h2{font-size:22px;margin-bottom:9px}
-.modal-meta{color:#ffb84a;font-size:12px;margin-bottom:12px}
-.modal-content p{font-size:13px;color:#bbb;line-height:1.7}
-.primary-btn,.secondary-btn{
- border:0;border-radius:12px;padding:13px 17px;
- font-weight:bold;cursor:pointer;font-size:13px
-}
-.primary-btn{background:linear-gradient(135deg,#ff2348,#a80c36);color:white}
-.secondary-btn{background:#ffffff14;color:white;border:1px solid #ffffff20}
-.action-row{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
-
-/* Video player */
-.player-panel{padding:20px;width:100%;max-width:500px}
-.player-panel h2{font-size:21px;margin:4px 0 15px}
-.player-panel h3{font-size:14px;margin:17px 0 9px}
-.player-screen{
- width:100%;aspect-ratio:16/9;background:#000;
- border-radius:13px;overflow:hidden;display:flex;
- align-items:center;justify-content:center
-}
-.player-screen video,.player-screen iframe{
- width:100%;height:100%;border:0;background:#000
-}
-.player-placeholder{text-align:center;color:#888;font-size:13px;padding:20px}
-.file-label{
- display:block;padding:14px;border:1px dashed #ffffff40;
- border-radius:12px;text-align:center;color:#ddd;font-size:13px;
- cursor:pointer;margin-top:8px
-}
-.file-label input{display:none}
-.player-note{font-size:11px;color:#999;line-height:1.6;margin-top:12px}
-.url-row{display:flex;gap:8px;margin-top:8px}
-.url-row .url-input{min-width:0;flex:1}
-.url-row button{flex-shrink:0}
-#playerStatus{font-size:12px;color:#ff9aac;margin-top:9px;min-height:16px}
-@media(min-width:650px){
- .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 15px}
- .hero{height:280px}
-}
+.card h3{font-size:12px;line-height:1.35;margin:7px 2px 3px}
+.card p{font-size:10px;color:#aaa;margin:0 2px}
+.empty{padding:35px 15px;text-align:center;color:#aaa;grid-column:1/-1}
+.bottom{position:fixed;bottom:12px;left:12px;right:12px;z-index:10;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:9px;background:#ffffff13;border:1px solid #ffffff25;backdrop-filter:blur(22px);border-radius:20px;box-shadow:0 10px 35px #0009}
+.bottom::-webkit-scrollbar{display:none}
+.navitem{flex:1;min-width:75px;text-align:center;padding:10px 8px;border-radius:13px;color:#bbb;font-size:12px;white-space:nowrap;cursor:pointer;transition:.25s}
+.navitem.active{background:linear-gradient(135deg,#ff2448,#a50d43);color:white;box-shadow:0 0 18px #ff244855}
+.navitem span{display:block;font-size:17px;margin-bottom:4px}
+select{background:#191922;color:white;border:1px solid #ffffff22;padding:8px 10px;border-radius:10px;max-width:135px}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:20;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.modalbox{background:#171720;border:1px solid #ffffff22;border-radius:20px;width:100%;max-width:430px;max-height:90vh;overflow:auto;padding:17px;position:relative}
+.close{position:absolute;right:13px;top:13px;background:#ffffff20;border:0;color:white;border-radius:50%;width:34px;height:34px;font-size:20px}
+.detailposter{width:115px;height:165px;object-fit:cover;border-radius:12px;float:left;margin:0 14px 12px 0}
+.modalbox h2{margin:5px 35px 8px 0}
+.muted{color:#aaa;font-size:13px;line-height:1.5}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;clear:both}
+.primary{background:var(--red)!important;color:white!important;border:0!important}
+.actions button,.player-actions button{padding:12px 14px;border-radius:12px;background:#ffffff13;border:1px solid #ffffff25;color:white}
+.playerbox{width:100%;background:#000;border-radius:14px;overflow:hidden;margin-top:12px}
+video{width:100%;max-height:55vh}
+.player-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.player-actions input{width:100%;color:white;font-size:12px}
+#urlInput{width:100%;padding:12px;background:#ffffff10;border:1px solid #ffffff25;color:white;border-radius:10px;margin-top:10px}
+#fileInput{width:100%;margin-top:12px}
+.notice{font-size:11px;color:#aaa;line-height:1.5;margin-top:12px}
+footer{text-align:center;color:#666;font-size:11px;padding:0 15px 110px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));padding-left:25px;padding-right:25px}.hero{min-height:260px;margin-left:25px;margin-right:25px}.search-wrap{padding-left:25px;padding-right:25px}}
 </style>
 </head>
-
 <body>
-
 <header>
- <div>
-  <div class="logo">NAV<span>FLIX</span></div>
-  <div class="tagline">YOUR ENTERTAINMENT WORLD</div>
- </div>
- <div class="live">● NAVFLIX</div>
+ <div class="logo">NAV<span>FLIX</span></div>
+ <button onclick="showSaved()">♡ My List</button>
 </header>
 
 <div class="search-wrap">
- <input id="searchInput" class="search"
- placeholder="Search movies, series or anime...">
+ <input id="search" type="search" placeholder="Search movies, series, anime..." oninput="render()">
 </div>
 
-<div class="hero">
- <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=900" alt="Cinema">
- <div class="hero-content">
-  <div class="hero-label">WELCOME TO NAVFLIX</div>
-  <h2>Unlimited Stories.</h2>
-  <p>Discover your next favourite entertainment.</p>
- </div>
-</div>
+<section class="hero">
+ <h1>Welcome to NAVFLIX</h1>
+ <p>Discover movies, series and anime in one place.</p>
+ <button onclick="selectCategory('Movies')">Explore Now →</button>
+</section>
 
-<div class="section-heading">
- <div class="section-title" id="sectionTitle">Popular Movies</div>
- <div class="section-subtitle" id="sectionSubtitle">EXPLORE NOW</div>
-</div>
-
-<div class="genre-wrap" id="genreWrap">
- <select class="genre-select" id="genreSelect">
-  <option value="all">All Genres</option>
-  <option value="Action">Action</option>
-  <option value="Comedy">Comedy</option>
-  <option value="Romance">Romance</option>
-  <option value="Thriller">Thriller</option>
-  <option value="Horror">Horror</option>
-  <option value="Drama">Drama</option>
-  <option value="Adventure">Adventure</option>
-  <option value="Fantasy">Fantasy</option>
-  <option value="Animation">Animation</option>
-  <option value="Mystery">Mystery</option>
-  <option value="Science Fiction">Science Fiction</option>
+<div class="section-head">
+ <h2 id="heading">Popular Movies</h2>
+ <select id="genre" onchange="render()">
+  <option value="All">All Genres</option>
+  <option>Action</option><option>Adventure</option><option>Animation</option>
+  <option>Comedy</option><option>Drama</option><option>Fantasy</option>
+  <option>Horror</option><option>Mystery</option><option>Romance</option>
+  <option>Science Fiction</option><option>Thriller</option>
  </select>
 </div>
 
-<div class="grid" id="grid">
- <div class="state"><div class="spinner"></div>Loading NAVFLIX...</div>
-</div>
+<main class="grid" id="catalogue"></main>
 
-<div class="footer">NAVFLIX • YOUR ENTERTAINMENT WORLD</div>
+<footer>NAVFLIX • Your entertainment discovery space</footer>
 
-<nav class="bottom-nav" id="bottomNav">
- <button class="nav-btn active" data-category="movies">🎬 Movies</button>
- <button class="nav-btn" data-category="series">📺 Series</button>
- <button class="nav-btn" data-category="anime">🎌 Anime</button>
- <button class="nav-btn" data-category="mylist">❤️ My List</button>
- <button class="nav-btn" data-category="player">▶ Player</button>
+<nav class="bottom" id="bottomNav">
+ <div class="navitem active" data-cat="Movies" onclick="selectCategory('Movies')"><span>🎬</span>Movies</div>
+ <div class="navitem" data-cat="Series" onclick="selectCategory('Series')"><span>📺</span>Series</div>
+ <div class="navitem" data-cat="Anime" onclick="selectCategory('Anime')"><span>🎌</span>Anime</div>
+ <div class="navitem" data-cat="My List" onclick="showSaved()"><span>♡</span>My List</div>
 </nav>
 
-<!-- Details modal -->
-<div class="overlay" id="detailsOverlay">
- <div class="panel">
-  <button class="close" id="closeDetails">×</button>
-  <img class="modal-img" id="modalImage" src="" alt="">
-  <div class="modal-content">
-   <h2 id="modalTitle"></h2>
-   <div class="modal-meta" id="modalMeta"></div>
-   <p id="modalDescription"></p>
-   <div class="action-row">
-    <button class="primary-btn" id="playItem">▶ Open Video Player</button>
-    <button class="secondary-btn" id="saveFromDetails">♡ My List</button>
-   </div>
-  </div>
+<div class="modal" id="detailModal" onclick="outsideClose(event,'detailModal')">
+ <div class="modalbox">
+  <button class="close" onclick="closeModal('detailModal')">×</button>
+  <div id="detailContent"></div>
  </div>
 </div>
 
-<!-- Video player modal -->
-<div class="overlay" id="playerOverlay">
- <div class="panel player-panel">
-  <button class="close" id="closePlayer">×</button>
-  <h2>▶ NAVFLIX PLAYER</h2>
-
-  <div class="player-screen" id="playerScreen">
-   <div class="player-placeholder">
-    <div style="font-size:35px;margin-bottom:10px">▶</div>
-    Select an MP4 video or enter a video link.
-   </div>
+<div class="modal" id="playerModal" onclick="outsideClose(event,'playerModal')">
+ <div class="modalbox">
+  <button class="close" onclick="closeModal('playerModal')">×</button>
+  <h2> NAVFLIX Player</h2>
+  <div class="playerbox" id="playerArea">
+   <video id="video" controls playsinline></video>
   </div>
-
-  <h3>1. Play MP4 from your phone</h3>
-  <label class="file-label">
-   📁 Choose video from mobile
-   <input type="file" id="videoFile" accept="video/mp4,video/webm,video/ogg,video/*">
-  </label>
-
-  <h3>2. Play an online video link</h3>
-  <div class="url-row">
-   <input class="url-input" id="videoUrl"
-    type="url" placeholder="Paste MP4 or YouTube link">
-   <button class="primary-btn" id="loadUrl">Play</button>
+  <input id="fileInput" type="file" accept="video/mp4,video/webm,video/ogg">
+  <input id="urlInput" type="url" placeholder="Paste authorized MP4 / WebM video URL">
+  <div class="player-actions">
+   <button class="primary" onclick="playURL()">Play URL</button>
+   <button onclick="stopVideo()">Stop</button>
+   <button onclick="openYouTube()">Open YouTube</button>
   </div>
-
-  <div id="playerStatus"></div>
-  <p class="player-note">
-   MP4 links must allow browser playback (CORS and hosting restrictions may apply).
-   YouTube links are opened using the official YouTube embed player.
-   Only use videos you own or have permission to watch or stream.
-  </p>
+  <p class="notice">Use your own video files or video links you have permission to play. Some websites block embedded playback.</p>
  </div>
 </div>
 
 <script>
-const grid=document.getElementById("grid");
-const title=document.getElementById("sectionTitle");
-const subtitle=document.getElementById("sectionSubtitle");
-const searchInput=document.getElementById("searchInput");
-const genreSelect=document.getElementById("genreSelect");
-const genreWrap=document.getElementById("genreWrap");
-const nav=document.getElementById("bottomNav");
+const data = [
+ {id:1,title:"The Dark Knight",type:"Movies",genre:"Action",year:"2008",poster:"https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",desc:"A superhero faces a dangerous new challenge in Gotham."},
+ {id:2,title:"Inception",type:"Movies",genre:"Science Fiction",year:"2010",poster:"https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",desc:"A mind-bending science fiction adventure."},
+ {id:3,title:"Interstellar",type:"Movies",genre:"Adventure",year:"2014",poster:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",desc:"An adventure across space and time."},
+ {id:4,title:"Spider-Man: Into the Spider-Verse",type:"Movies",genre:"Animation",year:"2018",poster:"https://image.tmdb.org/t/p/w500/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg",desc:"An animated superhero adventure."},
+ {id:5,title:"The Martian",type:"Movies",genre:"Science Fiction",year:"2015",poster:"https://image.tmdb.org/t/p/w500/5aGhaIHYuQbqlHWvWYqMCnj40y2.jpg",desc:"A science fiction survival adventure."},
+ {id:6,title:"Jumanji",type:"Movies",genre:"Adventure",year:"1995",poster:"https://image.tmdb.org/t/p/w500/vgpXmVaVyUL7GGiDeiK1mKEKzcX.jpg",desc:"A mysterious game brings an adventure to life."},
+ {id:7,title:"Wednesday",type:"Series",genre:"Mystery",year:"2022",poster:"https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg",desc:"A mystery series following Wednesday Addams."},
+ {id:8,title:"Stranger Things",type:"Series",genre:"Science Fiction",year:"2016",poster:"https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg",desc:"A group of friends uncover strange mysteries."},
+ {id:9,title:"Sherlock",type:"Series",genre:"Mystery",year:"2010",poster:"https://image.tmdb.org/t/p/w500/7WTsnHkbA0FaG6R9twfFde0I9hl.jpg",desc:"A modern detective mystery series."},
+ {id:10,title:"Avatar: The Last Airbender",type:"Series",genre:"Adventure",year:"2005",poster:"https://image.tmdb.org/t/p/w500/cHFZA8Tlv03nKTGXhLOYOLtqoSm.jpg",desc:"An animated fantasy adventure."},
+ {id:11,title:"Demon Slayer",type:"Anime",genre:"Action",year:"2019",poster:"https://image.tmdb.org/t/p/w500/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg",desc:"An anime adventure about courage and family."},
+ {id:12,title:"Your Name",type:"Anime",genre:"Romance",year:"2016",poster:"https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6cabigh4G8Mr.jpg",desc:"An animated story of two connected lives."},
+ {id:13,title:"Spirited Away",type:"Anime",genre:"Fantasy",year:"2001",poster:"https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",desc:"A magical animated fantasy journey."},
+ {id:14,title:"One Punch Man",type:"Anime",genre:"Comedy",year:"2015",poster:"https://image.tmdb.org/t/p/w500/iE3s0lG5QVdEHOEZnoAxjmMtvne.jpg",desc:"A superhero anime with comedy and action."},
+ {id:15,title:"A Silent Voice",type:"Anime",genre:"Drama",year:"2016",poster:"https://image.tmdb.org/t/p/w500/tuFaWiqX0TXoWu7DGNcmX3UW7sT.jpg",desc:"An animated drama about friendship and understanding."}
+];
 
-let currentCategory="movies";
-let currentItems=[];
-let visibleItems=[];
-let requestNumber=0;
-let searchTimer=null;
-let navScrollTimer=null;
-let selectedItem=null;
-let localVideoUrl=null;
+let category="Movies";
+let saved=JSON.parse(localStorage.getItem("navflixSaved")||"[]");
+let selected=null;
+let showingSaved=false;
 
-const categoryNames={
- movies:"Popular Movies",
- series:"Popular Series",
- anime:"Popular Anime",
- mylist:"My List ❤️"
-};
-
-function getSaved(){
- try{return JSON.parse(localStorage.getItem("navflix-list")||"[]")}
- catch(e){return []}
+function selectCategory(cat){
+ category=cat;showingSaved=false;
+ document.querySelectorAll(".navitem").forEach(n=>n.classList.toggle("active",n.dataset.cat===cat));
+ document.getElementById("genre").value="All";
+ document.getElementById("heading").textContent="Popular "+cat;
+ render();
 }
-function saveList(list){
- localStorage.setItem("navflix-list",JSON.stringify(list));
-}
-function loading(){
- grid.innerHTML='<div class="state"><div class="spinner"></div>Loading content...</div>';
-}
-function showError(message){
- grid.innerHTML='<div class="state">'+message+'</div>';
-}
-
-function applyGenre(){
- const genre=genreSelect.value;
- if(genre==="all"){
-  visibleItems=currentItems;
- }else{
-  visibleItems=currentItems.filter(function(item){
-   return (item.genres||[]).some(function(g){
-    return g.toLowerCase()===genre.toLowerCase();
-   });
-  });
- }
- renderItems(visibleItems);
-}
-
-function renderItems(items){
- visibleItems=items||[];
- grid.innerHTML="";
-
- if(!visibleItems.length){
-  showError(currentCategory==="mylist"
-   ?"Your My List is empty. Tap ♡ on a poster to save it."
-   :"No matching results found. Try another search or genre.");
-  return;
- }
-
- visibleItems.forEach(function(item,index){
-  const card=document.createElement("div");
+function render(){
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ const g=document.getElementById("genre").value;
+ let list=data.filter(x=>(showingSaved?saved.includes(x.id):x.type===category)&&
+ x.title.toLowerCase().includes(q)&&(g==="All"||x.genre===g));
+ document.getElementById("heading").textContent=showingSaved?"My List":"Popular "+category;
+ const root=document.getElementById("catalogue");
+ root.innerHTML="";
+ if(!list.length){root.innerHTML='<div class="empty">No titles found. Try another search or category.</div>';return}
+ list.forEach(item=>{
+  const card=document.createElement("article");
   card.className="card";
-
-  const poster=document.createElement("img");
-  poster.className="poster";
-  poster.loading="lazy";
-  poster.alt=item.title||"Poster";
-  poster.src=item.poster||"";
-  poster.onerror=function(){
-   poster.src="https://placehold.co/300x450/20202a/ffffff?text=NAVFLIX";
-  };
-
-  const heading=document.createElement("h3");
-  heading.textContent=item.title||"Untitled";
-
-  const rating=document.createElement("div");
-  rating.className="rating";
-  rating.textContent=item.rating?"★ "+item.rating:
-   (item.category||currentCategory).toUpperCase();
-
-  const saveBtn=document.createElement("button");
-  saveBtn.className="save-btn";
-  saveBtn.type="button";
-
-  const itemCategory=item.category||currentCategory;
-  const isSaved=getSaved().some(function(x){
-   return x.id===item.id && x.category===itemCategory;
-  });
-
-  saveBtn.classList.toggle("saved",isSaved);
-  saveBtn.textContent=isSaved?"♥":"♡";
-
-  saveBtn.addEventListener("click",function(e){
-   e.stopPropagation();
-   let list=getSaved();
-   const exists=list.some(function(x){
-    return x.id===item.id && x.category===itemCategory;
-   });
-   if(exists){
-    list=list.filter(function(x){
-     return !(x.id===item.id && x.category===itemCategory);
-    });
-   }else{
-    list.push({...item,category:itemCategory});
-   }
-   saveList(list);
-   if(currentCategory==="mylist"){
-    currentItems=getSaved();
-    applyGenre();
-   }else{
-    saveBtn.classList.toggle("saved",!exists);
-    saveBtn.textContent=exists?"♡":"♥";
-   }
-  });
-
-  card.appendChild(poster);
-  card.appendChild(saveBtn);
-  card.appendChild(heading);
-  card.appendChild(rating);
-  card.addEventListener("click",function(){openDetails(item)});
-  grid.appendChild(card);
+  const img=document.createElement("img");
+  img.className="poster";img.loading="lazy";img.alt=item.title;
+  img.src=item.poster;
+  img.onerror=()=>{img.src="https://placehold.co/400x600/171720/ffffff?text=NAVFLIX"};
+  const h=document.createElement("h3");h.textContent=item.title;
+  const p=document.createElement("p");p.textContent=item.year+" • "+item.genre;
+  card.append(img,h,p);card.onclick=()=>details(item.id);
+  root.appendChild(card);
  });
 }
-
-function openDetails(item){
- selectedItem=item;
- document.getElementById("modalImage").src=item.poster||"";
- document.getElementById("modalTitle").textContent=item.title||"Untitled";
- document.getElementById("modalMeta").textContent=
-  (item.year||"")+(item.rating?" • ★ "+item.rating:"")+
-  (item.category?" • "+item.category.toUpperCase():"");
- document.getElementById("modalDescription").textContent=
-  item.description||"No description available.";
-
- const saved=getSaved().some(function(x){
-  return x.id===item.id && x.category===item.category;
- });
- document.getElementById("saveFromDetails").textContent=saved?"♥ Saved":"♡ My List";
- document.getElementById("detailsOverlay").classList.add("show");
+function details(id){
+ selected=data.find(x=>x.id===id);
+ if(!selected)return;
+ document.getElementById("detailContent").innerHTML="";
+ const root=document.getElementById("detailContent");
+ const img=document.createElement("img");img.className="detailposter";img.src=selected.poster;img.alt=selected.title;
+ const h=document.createElement("h2");h.textContent=selected.title;
+ const p=document.createElement("p");p.className="muted";p.textContent=selected.year+" • "+selected.type+" • "+selected.genre;
+ const d=document.createElement("p");d.className="muted";d.textContent=selected.desc;
+ const actions=document.createElement("div");actions.className="actions";
+ const save=document.createElement("button");
+ save.textContent=saved.includes(id)?"♥ Remove from My List":"♡ Add to My List";
+ save.onclick=()=>toggleSave(id);
+ const play=document.createElement("button");play.className="primary";play.textContent="▶ Open Player";
+ play.onclick=()=>{closeModal("detailModal");openPlayer()};
+ actions.append(save,play);root.append(img,h,p,d,actions);
+ document.getElementById("detailModal").classList.add("show");
 }
-
-document.getElementById("closeDetails").onclick=function(){
- document.getElementById("detailsOverlay").classList.remove("show");
-};
-document.getElementById("detailsOverlay").addEventListener("click",function(e){
- if(e.target===this)this.classList.remove("show");
-});
-
-document.getElementById("saveFromDetails").onclick=function(){
- if(!selectedItem)return;
- let list=getSaved();
- const exists=list.some(function(x){
-  return x.id===selectedItem.id && x.category===selectedItem.category;
- });
- if(exists){
-  list=list.filter(function(x){
-   return !(x.id===selectedItem.id && x.category===selectedItem.category);
-  });
- }else{
-  list.push(selectedItem);
- }
- saveList(list);
- this.textContent=exists?"♡ My List":"♥ Saved";
- if(currentCategory==="mylist"){
-  currentItems=getSaved();
-  applyGenre();
- }
-};
-
-document.getElementById("playItem").onclick=function(){
- document.getElementById("detailsOverlay").classList.remove("show");
- openPlayer();
-};
-
-async function loadCinemeta(category,query,requestId){
- const type=category==="movies"?"movie":"series";
- let url="https://v3-cinemeta.strem.io/catalog/"+type+"/top.json";
- if(query){
-  url="https://v3-cinemeta.strem.io/catalog/"+type+
-   "/top/search="+encodeURIComponent(query)+".json";
- }
- const response=await fetch(url);
- if(!response.ok)throw new Error("Content unavailable");
- const data=await response.json();
- if(requestId!==requestNumber)return;
-
- currentItems=(data.metas||[]).map(function(m){
-  return{
-   id:m.imdb_id||m.id||m.name,
-   title:m.name||m.title||"Untitled",
-   poster:m.poster||"",
-   description:m.description||"",
-   year:m.releaseInfo||"",
-   rating:m.imdbRating||"",
-   genres:m.genres||[],
-   category:category
-  };
- });
- applyGenre();
+function toggleSave(id){
+ if(saved.includes(id))saved=saved.filter(x=>x!==id);else saved.push(id);
+ localStorage.setItem("navflixSaved",JSON.stringify(saved));
+ if(selected)details(id);
+ if(showingSaved)render();
 }
-
-async function loadAnime(query,requestId){
- const gql=`
- query($search:String){
-  Page(page:1,perPage:30){
-   media(type:ANIME,isAdult:false,sort:POPULARITY_DESC,search:$search){
-    id
-    title{english romaji}
-    coverImage{large}
-    description(asHtml:false)
-    averageScore
-    startDate{year}
-    genres
-   }
-  }
- }`;
- const response=await fetch("https://graphql.anilist.co",{
-  method:"POST",
-  headers:{"Content-Type":"application/json","Accept":"application/json"},
-  body:JSON.stringify({query:gql,variables:{search:query||null}})
- });
- if(!response.ok)throw new Error("Anime unavailable");
- const data=await response.json();
- if(requestId!==requestNumber)return;
-
- currentItems=(data.data.Page.media||[]).map(function(a){
-  return{
-   id:"anime-"+a.id,
-   title:(a.title&&(a.title.english||a.title.romaji))||"Anime",
-   poster:a.coverImage?a.coverImage.large:"",
-   description:a.description||"",
-   year:a.startDate?a.startDate.year:"",
-   rating:a.averageScore?(a.averageScore/10).toFixed(1):"",
-   genres:a.genres||[],
-   category:"anime"
-  };
- });
- applyGenre();
+function showSaved(){
+ showingSaved=true;
+ document.querySelectorAll(".navitem").forEach(n=>n.classList.toggle("active",n.dataset.cat==="My List"));
+ render();
 }
-
-async function loadContent(category,query){
- const requestId=++requestNumber;
- currentCategory=category;
- title.textContent=query?"Search Results":categoryNames[category];
- subtitle.textContent=category==="mylist"?"YOUR SAVED CONTENT":"EXPLORE NOW";
-
- genreWrap.style.display=category==="mylist"?"none":"block";
- genreSelect.value="all";
-
- if(category==="mylist"){
-  currentItems=getSaved();
-  applyGenre();
-  return;
- }
- if(category==="player"){
-  openPlayer();
-  return;
- }
-
- loading();
- try{
-  if(category==="anime")await loadAnime(query,requestId);
-  else await loadCinemeta(category,query,requestId);
- }catch(error){
-  console.error(error);
-  if(requestId===requestNumber){
-   showError("Content load nahi hua. Internet check karke dobara try karein.");
-  }
- }
-}
-
-function selectCategory(category,scrollButton){
- currentCategory=category;
- searchInput.value="";
- document.querySelectorAll(".nav-btn").forEach(function(button){
-  button.classList.toggle("active",button.dataset.category===category);
- });
- if(scrollButton){
-  const active=document.querySelector(
-   '.nav-btn[data-category="'+category+'"]'
-  );
-  if(active)active.scrollIntoView({
-   behavior:"smooth",block:"nearest",inline:"center"
-  });
- }
- loadContent(category,"");
-}
-
-nav.addEventListener("click",function(e){
- const button=e.target.closest(".nav-btn");
- if(button)selectCategory(button.dataset.category,true);
-});
-
-nav.addEventListener("scroll",function(){
- clearTimeout(navScrollTimer);
- navScrollTimer=setTimeout(function(){
-  const buttons=Array.from(nav.querySelectorAll(".nav-btn"));
-  const rect=nav.getBoundingClientRect();
-  const center=rect.left+rect.width/2;
-  let nearest=null,minimum=Infinity;
-  buttons.forEach(function(button){
-   const r=button.getBoundingClientRect();
-   const distance=Math.abs(r.left+r.width/2-center);
-   if(distance<minimum){minimum=distance;nearest=button}
-  });
-  if(nearest && nearest.dataset.category!==currentCategory){
-   selectCategory(nearest.dataset.category,false);
-  }
- },250);
-});
-
-searchInput.addEventListener("input",function(){
- clearTimeout(searchTimer);
- const query=this.value.trim();
- searchTimer=setTimeout(function(){
-  loadContent(currentCategory,query);
- },500);
-});
-
-genreSelect.addEventListener("change",applyGenre);
-
-/* Video Player */
-const playerOverlay=document.getElementById("playerOverlay");
-const playerScreen=document.getElementById("playerScreen");
-const playerStatus=document.getElementById("playerStatus");
-
 function openPlayer(){
- playerOverlay.classList.add("show");
+ document.getElementById("playerModal").classList.add("show");
 }
-function closePlayer(){
- playerOverlay.classList.remove("show");
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function outsideClose(e,id){if(e.target.id===id)closeModal(id)}
+function playURL(){
+ const url=document.getElementById("urlInput").value.trim();
+ if(!url)return alert("Please paste a video URL.");
+ try{
+  const parsed=new URL(url);
+  if(parsed.protocol!=="https:"&&parsed.protocol!=="http:")throw new Error();
+  const video=document.getElementById("video");
+  video.src=parsed.href;video.load();
+  video.play().catch(()=>alert("This link may not support direct playback."));
+ }catch(e){alert("Please enter a valid http or https video URL.")}
 }
-document.getElementById("closePlayer").onclick=closePlayer;
-playerOverlay.addEventListener("click",function(e){
- if(e.target===playerOverlay)closePlayer();
+document.getElementById("fileInput").addEventListener("change",function(){
+ const file=this.files&&this.files[0];if(!file)return;
+ const video=document.getElementById("video");
+ if(video.dataset.objectUrl)URL.revokeObjectURL(video.dataset.objectUrl);
+ const objectUrl=URL.createObjectURL(file);
+ video.dataset.objectUrl=objectUrl;video.src=objectUrl;video.load();
+ video.play().catch(()=>{});
 });
+function stopVideo(){
+ const v=document.getElementById("video");v.pause();v.removeAttribute("src");v.load();
+}
+function openYouTube(){
+ window.open("https://www.youtube.com/","_blank","noopener");
+}
 
-function stopCurrentVideo(){
- const oldVideo=playerScreen.querySelector("video");
- if(oldVideo){
-  oldVideo.pause();
-  oldVideo.removeAttribute("src");
-  oldVideo.load();
- 
+// Swipe navigation: the item nearest the centre becomes active.
+const nav=document.getElementById("bottomNav");
+let scrollTimer;
+nav.addEventListener("scroll",()=>{
+ clearTimeout(scrollTimer);
+ scrollTimer=setTimeout(()=>{
+  const items=[...nav.querySelectorAll(".navitem")];
+  const center=nav.getBoundingClientRect().left+nav.clientWidth/2;
+  let nearest=null,dist=Infinity;
+  items.forEach(item=>{
+   const r=item.getBoundingClientRect();
+   const d=Math.abs((r.left+r.width/2)-center);
+   if(d<dist){dist=d;nearest=item}
+  });
+  if(nearest&&nearest.dataset.cat)selectCategory(nearest.dataset.cat);
+ },120);
+});
+render();
+</script>
+</body>
+</html>
